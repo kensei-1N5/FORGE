@@ -1,0 +1,260 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forge · Forma</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/canape-180.png"><link rel="icon" href="./icons/canape-192.png">
+<meta name="theme-color" content="#121519"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Forge">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:18px;color:#213e37;background:#f7f9f8;font:16px system-ui}header,section,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}strong{font:bold 30px Georgia;letter-spacing:-1px}button,input,select{font:inherit;color:inherit;padding:11px;border:1px solid #d5dfda;border-radius:11px;background:white;cursor:pointer}button{font-size:14px;font-weight:600}button:active{transform:scale(.97)}.on,b{background:#155946;color:white;border-color:#155946}b{padding:5px 9px;border-radius:9px;font:24px system-ui}main,section{background:white;border:1px solid #dce5df;border-radius:18px;padding:14px}nav button:last-child{margin-left:auto}svg{display:block;width:100%;height:min(53vh,65vw);min-height:290px;touch-action:none;user-select:none;background:radial-gradient(#dce5df 1px, transparent 1px) center/16px 16px;margin:12px auto}g[data-i]{cursor:grab}section{margin-top:12px}#title{width:100%;font-weight:650}footer{margin-top:14px}small{color:#506861}dialog{border:none;border-radius:18px;color:inherit;width:min(360px,94%);padding:22px}dialog::backdrop{background:#14393266}input,select{width:100%;margin:5px 0 12px}h3{margin-top:0}#note{display:block;text-align:center}#del{color:#ad3932}button:disabled{opacity:.45}@media(max-width:540px){body{padding:12px}main,section{padding:10px}button{padding:10px 8px}nav{gap:4px}svg{height:83vw}}
+
+body{background:#121519;color:#f4f6fa}main,section,dialog{background:#1d2127;border-color:#343940;color:#fff}button,input,select{background:#292f37;color:#f7f7f7;border-color:#404751}strong{font:900 24px system-ui;letter-spacing:1px}strong span{color:#ff994b;font-weight:500;font-size:17px}small{color:#c1cbd6}svg{background:radial-gradient(#37414e 1px, transparent 1px) center/18px 18px;border-radius:12px;margin:6px auto;height:min(50vh,78vw)}.on{background:#ff913e;color:#191715;border-color:#ff913e}#del{color:#ffaaa0}#title{width:auto;margin-right:auto}#turn, #walls,#editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%}input[type=range]{accent-color:#ff913e;flex:1;min-width:80px;padding:0;margin:0;height:36px}#angle{width:72px;margin:0;padding:8px} [hidden]{display:none!important}#editor button{flex:auto}#note{min-height:22px;font-size:14px}#editors{margin-top:8px}#tools button{flex:auto}header{margin-bottom:14px}#walls{margin-top:8px}#walls button{flex:auto}
+@media(max-width:540px){#title{width:100%}strong{font-size:20px}strong span{font-size:15px}#turn button{padding:9px 5px}}
+#glass{width:100%}#paneFields{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}#paneFields label{flex:1;font-size:14px}#paneLabel{width:100%}#paneFields input{margin-bottom:0}#windows{color:#a7eaff}header strong{display:flex;align-items:center;gap:6px}header img{border-radius:8px}
+</style>
+<header><strong><img alt="" width="32" height="32" src="./icons/canape-192.png">FORGE <span>/ Forma</span></strong><button id="room"></button></header>
+<main><nav id="plans"><button id="a">Plan A</button><button id="b">Plan B</button><button id="copy"></button><button id="undo" aria-label="Annuler">↶</button></nav>
+
+<div id="editor" hidden><button id="rect">Rectangle</button><button id="ell">En L</button><button id="oval">Ovale</button><button id="free">Tracé libre</button></div>
+<svg id="map"></svg><small id="note"></small>
+
+<div id="walls" hidden><button id="bend">Courber les murs</button><button id="split">＋ Sommet</button><button id="straight">Redresser</button><button id="remove">Retirer</button><button id="back">Annuler</button><button class="on" id="ok">Appliquer</button></div></main>
+<section id="tools"><span id="title"></span><button class="on" id="add">＋ Meuble</button><button id="windows">Fenêtres</button><button id="edit">Modifier</button><button id="del">Retirer</button>
+<div id="turn"><button id="minus">−15°</button><input id="slider" type="range" min="0" max="359" aria-label="Rotation"><button id="plus">+15°</button><input id="angle" aria-label="Angle en degrés" type="number" inputmode="numeric" min="0" max="359">°</div></section>
+<section id="glass" hidden><button id="again">＋ Fenêtre</button><button id="done" class="on">Terminer</button><small>Les fenêtres sont communes aux deux plans.</small>
+<form id="paneFields" hidden><strong id="paneLabel" style="font:600 16px system-ui"></strong>
+<label>Largeur (cm)<input type="number" required min="1" id="paneW"></label>
+<label>Départ (cm)<input type="number" required min="0" id="paneO"></label>
+<button class="on">Appliquer</button><button type="button" id="discard">Retirer</button>
+<small>Départ mesuré depuis le début du mur, dans le sens du tracé.</small></form></section>
+<footer id="foot"><button id="outline">Modifier les murs</button><button id="clearPlan">Vider ce plan</button><small id="save"></small><small>v1.2</small></footer>
+<dialog id="modal"><form id="form"><h3 id="heading"></h3><select id="type" aria-label="Meuble"></select><label>Largeur (cm)<input id="w" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" type="number" min="1" max="3000" required></label><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),map=$('map'),catalog=[['Canapé',220,90],['Table basse',110,55],['Meuble TV',165,40],['Fauteuil',80,80],['Plante',48,48],['Table',140,80],['Chaise',45,45],['Lit',160,200],['Bureau',120,60],['Armoire',180,60],['Commode',95,45],['Autre',70,50]]
+function item(t,x,y,r=0){return {t,x,y,r,w:catalog[t][1],h:catalog[t][2]}}
+let state={W:500,H:400,k:0,plans:[ [item(0,40,22),item(1,95,170),item(2,65,350),item(3,350,125,1),item(4,440,14),item(8,425,260,1)], [item(0,18,80,3),item(1,170,135,1),item(2,455,110,1),item(3,260,295,2),item(4,15,12),item(8,325,8)]]}
+try{state=JSON.parse(localStorage.forge1||localStorage.forma1)||state}catch{}
+let sel=0,hist=[],drag,mode
+
+const list=()=>state.plans[state.k],cur=()=>list()[sel],rad=a=>a*Math.PI/180
+function rectangle(){return [[0,0],[1,0],[1,1],[0,1]]}
+state.wall??=rectangle()
+function size(o){let c=Math.abs(Math.cos(rad(o.a))),s=Math.abs(Math.sin(rad(o.a)));return [o.w*c+o.h*s,o.h*c+o.w*s]}
+for(let o of state.plans.flat())if(o.a==null){o.a=o.r*90;let [w,h]=size(o);o.x+=w/2;o.y+=h/2}
+function bound(x,l,h){return h<l?(l+h)/2:Math.min(h,Math.max(l,x))}
+function clamp(o){let [w,h]=size(o);o.x=bound(o.x,w/2,state.W-w/2);o.y=bound(o.y,h/2,state.H-h/2)}
+let draft,index=0,free=false,control=false
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],next=(ps,i)=>ps[(i+1)%ps.length],ctrl=(a,b)=>a[2]||mid(a,b)
+function contour(ps){
+let pts=[]
+ps.forEach((a,i)=>{let b=next(ps,i),c=ctrl(a,b),n=a[2]?40:1
+for(let j=0;j<n;j++){let t=j/n,u=1-t;pts.push([state.W*(u*u*a[0]+2*t*u*c[0]+t*t*b[0]),state.H*(u*u*a[1]+2*t*u*c[1]+t*t*b[1])])}})
+return pts}
+function cross(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+function area(ps){return Math.abs(ps.reduce((v,a,i)=>v+cross([0,0],a,next(ps,i)),0))/2}
+function on(a,b,p){return Math.abs(cross(a,b,p))<1e-6&&[0,1].every(i=>(a[i]-p[i])*(b[i]-p[i])<1e-6)}
+function passes(a,b,c,d){return cross(a,b,c)*cross(a,b,d)<-1e-6&&cross(c,d,a)*cross(c,d,b)<-1e-6}
+function invalid(ps){return ps.length<3||area(ps)<1||ps.some((a,i)=>ps.some((c,j)=>{let b=next(ps,i),d=next(ps,j);return i!==j&&a!==d&&(on(c,d,a)||passes(a,b,c,d))}))}
+function inside(ps,p){let hit=false;for(let i=0;i<ps.length;i++){let a=ps[i],b=next(ps,i);if(on(a,b,p))return true;if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]))hit=!hit}return hit}
+function corners(o){let c=Math.cos(rad(o.a)),s=Math.sin(rad(o.a));return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>[o.x+(x*o.w*c-y*o.h*s)/2,o.y+(x*o.w*s+y*o.h*c)/2])}
+function overlap(a,b){return [a,b].every((q,i)=>q.every((p,j)=>(i?a:b).some(v=>cross(p,next(q,j),v)>1e-6)))}
+function outside(q,ps){return q.some((a,i)=>{let b=next(q,i);return !inside(ps,a)||!inside(ps,mid(a,b))||ps.some((c,j)=>passes(a,b,c,next(ps,j)))})}
+function record(){hist.push(JSON.stringify(state));if(hist.length>60)hist.shift()}
+function finish(){try{localStorage.forge1=JSON.stringify(state);$('save').textContent='Enregistré sur ce navigateur'}catch{$('save').textContent='Sauvegarde locale indisponible'}draw()}
+function shape(t){
+const rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+let wood='#dbac7e',s='#83ac9d',light='#b1cfc1',out=rect(1,1,98,98,wood)
+if([0,3,6].includes(t)){out=rect(1,1,98,98,s,10);let n=t?1:3;for(let i=0;i<n;i++)out+=rect(10+i*80/n,25,80/n,70,light);out+=rect(6,5,88,23,s)}
+else if(t===4){out='<circle cx="50" cy="50" r="36" fill="#af754e"/>';for(let i=0;i<8;i++)out+='<ellipse cx="50" cy="29" rx="13" ry="27" transform="rotate('+45*i+' 50 50)" fill="'+(i%2?'#5c965a':'#93b875')+'"/>'}
+else if(t===7)out=rect(1,1,98,98,'#eee9df')+rect(6,5,42,19,'white')+rect(52,5,42,19,'white')+rect(2,30,96,68,'#9fbacb')+rect(2,29,96,10,'#c4d6e5')
+else if(t===2)out+=rect(10,32,80,16,'#283932')
+else if(t===8)out+=rect(26,12,48,40,'#46595c')+rect(32,59,36,23,'#fafafa')
+else if(t===1)out+=rect(18,30,26,45,'#fcf3df')+rect(21,24,24,44,'#be6646')
+else if(t===9||t===10)out+=rect(3,5,47,90,'#ecc89f')+rect(50,5,47,90,'#ecc89f')
+return out}
+
+function handles(p){
+return draft.map((a,i)=>{let b=next(draft,i),m=mid(a,b),c=mid(m,ctrl(a,b))
+function dot(v,t){let x=v[0]*state.W,y=v[1]*state.H,r=p*.24
+return `<g transform="translate(${x} ${y})" data-node="${i}" data-mode="${t}"><circle r="${r}" fill="${t?'#39bdd5':'#ff903c'}" stroke="${i===index&&!!t===control?'#121519':'white'}" stroke-width="${r*.32}"/><circle r="${r*2.35}" fill="transparent"/></g>`}
+return (free?'':dot(c,1))+dot(a,0)}).join('')}
+state.windows??=[]
+let glazing=false,win=-1
+function walls(){
+ const pts=contour(state.wall);let n=0
+ return state.wall.map(a=>{
+ const count=a[2]?40:1,segments=[];let length=0
+ for(let j=0;j<count;j++,n++){
+ const u=pts[n],v=next(pts,n),dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)
+ if(l)segments.push({u,dx,dy,l,start:length})
+ length+=l
+ }
+ return {segments,length}
+ })
+}
+function nearest(pt){
+ let best={dist:Infinity}
+ walls().forEach(({segments},wall)=>segments.forEach(({u,dx,dy,l,start})=>{
+ let t=bound(((pt.x-u[0])*dx+(pt.y-u[1])*dy)/(l*l),0,1)
+ let dist=Math.hypot(pt.x-u[0]-t*dx,pt.y-u[1]-t*dy)
+ if(dist<best.dist)best={wall,dist,d:start+t*l}
+ }))
+ return best
+}
+function panePath(edge,x){
+ let points=[]
+ for(let {u,dx,dy,l,start} of edge.segments){
+ let from=Math.max(start,x.offset),to=Math.min(start+l,x.offset+x.width)
+ if(from>=to)continue
+ for(let s of [from,to])points.push([u[0]+dx*(s-start)/l,u[1]+dy*(s-start)/l])
+ }
+ return points.join(' ')
+}
+function validPane(x,i,edges=walls()){
+ return x.width>=1&&x.offset>=0&&edges[x.wall]&&x.offset+x.width<=edges[x.wall].length+1e-6&&!state.windows.some((q,j)=>j!==i&&x.wall===q.wall&&x.offset<q.offset+q.width&&q.offset<x.offset+x.width)
+}
+function renderPanes(p){
+ let edges=walls()
+ return state.windows.map((x,i)=>{
+ let points=panePath(edges[x.wall],x)
+ const line=(color,w)=>'<polyline points="'+points+'" stroke="'+color+'" stroke-width="'+p*w+'"/>'
+ return '<g fill="none" data-pane="'+i+'">'+line(glazing&&i===win?'#ff9334':'#09647c',.41)+line('#c9f5ff',.26)+line('#2097b9',.055)+(glazing?line('transparent',.96):'')+'</g>'
+ }).join('')
+}
+function panePanel(){
+ $('glass').hidden=!glazing
+ if(!glazing)return
+ $('tools').hidden=$('foot').hidden=$('plans').hidden=$('room').disabled=true
+ const x=state.windows[win]
+ $('paneFields').hidden=!x
+ $('note').style.color='#bcefff'
+ $('note').textContent=x?'Fais glisser la fenêtre ou ajuste ses mesures.':'Touche un mur pour placer une fenêtre ou sélectionne une fenêtre bleue.'
+ if(x){
+ $('paneW').value=x.width;$('paneO').value=x.offset
+ $('paneLabel').textContent='Mur '+(x.wall+1)+' · '+Math.round(walls()[x.wall].length)+' cm'
+ }
+}
+function glassMode(i=-1){glazing=true;win=i;draw()}
+$('windows').onclick=()=>glassMode()
+$('again').onclick=()=>glassMode()
+$('done').onclick=()=>{glazing=false;win=-1;draw()}
+$('discard').onclick=()=>{record();state.windows.splice(win,1);win=-1;finish()}
+$('paneFields').onsubmit=e=>{
+ e.preventDefault()
+ let x={wall:state.windows[win].wall,width:+$('paneW').value,offset:+$('paneO').value}
+ if(!validPane(x,win))return alert('Vérifie les mesures. La fenêtre dépasse le mur ou en recouvre une autre.')
+ record();state.windows[win]=x;finish()
+}
+function placePane(e,node){
+ let hit=nearest(point(e))
+ if(node)win=+node.dataset.pane
+ else{
+ if(hit.dist>Math.max(state.W,state.H)/14){glassMode();return}
+ let start=0,end=Math.floor(walls()[hit.wall].length+1e-6)
+ for(let x of state.windows.filter(x=>x.wall===hit.wall)){
+ if(hit.d>=x.offset+x.width)start=Math.max(start,x.offset+x.width)
+ else if(hit.d<=x.offset)end=Math.min(end,x.offset)
+ else return
+ }
+ let width=Math.min(120,end-start)
+ if(width<1)return
+ record();win=state.windows.push({wall:hit.wall,width,offset:bound(Math.round(hit.d-width/2),start,end-width)})-1
+ }
+ drag={id:e.pointerId,pane:true,moved:!node,delta:hit.d-state.windows[win].offset}
+ map.setPointerCapture(e.pointerId);draw()
+}
+function movePane(e){
+ let hit=nearest(point(e)),x=state.windows[win],max=Math.floor(walls()[hit.wall].length+1e-6)-x.width
+ let candidate={wall:hit.wall,width:x.width,offset:bound(Math.round(hit.d-drag.delta),0,max)}
+ if(max<0||!validPane(candidate,win))return
+ if(!drag.moved){record();drag.moved=true}
+ state.windows[win]=candidate;draw()
+}
+function keepPanes(){
+ const edges=walls()
+ if(state.windows.every((x,i)=>validPane(x,i,edges)))return true
+ if(!confirm('Ces changements rendent certaines fenêtres incompatibles. Supprimer uniquement celles qui ne tiennent plus ?'))return false
+ state.windows=state.windows.filter((x,i)=>validPane(x,i,edges));return true
+}
+
+function draw(){
+let {W,H,k}=state,p=Math.max(W,H)/11,conflict=false,ps=contour(draft||state.wall),boxes=list().map(corners)
+$('plans').hidden=$('tools').hidden=$('foot').hidden=!!draft
+$('editor').hidden=$('walls').hidden=!draft
+$('room').disabled=!!draft
+map.setAttribute('viewBox',[-p,-p,W+1.6*p,H+1.6*p].join(' '))
+map.innerHTML='<defs><pattern id="floor" width="100" height="40" patternUnits="userSpaceOnUse"><rect width="100" height="40" fill="#faf1e1"/><path d="M0 0H100M0 20H100M25 0V20M75 20V40" stroke="#ebdac0"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="#ffffff08" stroke="#718094" stroke-dasharray="6 6"/><polygon points="'+ps.join(' ')+'" fill="url(#floor)" stroke="#abb8c6" stroke-width="'+p/5+'"/><g text-anchor="middle" fill="#d2dbe4" font-size="'+p*.48+'"><text x="'+W/2+'" y="'+(-p*.36)+'">'+W+' cm</text><text transform="translate('+(-p*.36)+' '+H/2+') rotate(-90)">'+H+' cm</text></g>'+ (draft?handles(p):list().map((o,i)=>{
+
+let bad=outside(boxes[i],ps)||boxes.some((b,j)=>j!==i&&overlap(boxes[i],b));conflict||=bad
+return `<g data-i="${i}" transform="translate(${o.x} ${o.y}) rotate(${o.a})"><rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" fill="transparent" stroke="${bad?'#d73025':sel===i?'#ff8123':'none'}" stroke-width="${p/6}" rx="5"/><g transform="scale(${o.w/100} ${o.h/100}) translate(-50 -50)" stroke="#344939" stroke-opacity=".62" stroke-width="1.3">${shape(o.t)}</g></g>`
+}).join('')+renderPanes(p))
+
+$('room').textContent='Pièce · '+Number((area(ps)/10000).toFixed(2)).toLocaleString('fr')+' m² ✎'
+if(draft){
+$('bend').hidden=!free;$('bend').disabled=draft.length<3;$('split').disabled=free;$('straight').disabled=!draft[index]?.[2];$('remove').disabled=!draft.length||(!free&&draft.length<=3)
+$('note').textContent=free?'Touche le plan pour placer les sommets dans l’ordre. Le contour se ferme automatiquement.':'Déplace les points orange pour les angles et les bleus pour les courbes. Les deux plans seront modifiés.'
+$('note').style.color='#dae4ed';return}
+$('a').className=k?'':'on';$('b').className=k?'on':'';$('copy').textContent='Copier vers '+(k?'A':'B')
+
+$('note').textContent=conflict?'En rouge · chevauchement ou meuble hors de la pièce':'Fais glisser les meubles ou sélectionne-les pour les orienter.'
+$('note').style.color=conflict?'#ff9792':''
+let o=cur();$('title').textContent=o?catalog[o.t][0]+' · '+o.w+' × '+o.h+' cm':'Sélectionne ou ajoute un meuble'
+$('turn').hidden=$('edit').disabled=$('del').disabled=!o
+if(o)$('slider').value=$('angle').value=o.a
+$('undo').disabled=!hist.length;panePanel()
+}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())}
+
+function xy(e){let p=point(e);return [bound(Math.round(p.x),0,state.W)/state.W,bound(Math.round(p.y),0,state.H)/state.H]}
+map.onpointerdown=e=>{
+if(drag)return
+let node=e.target.closest('[data-pane]')
+if(glazing)return placePane(e,node)
+if(node)return glassMode(+node.dataset.pane)
+if(draft){let g=e.target.closest('[data-node]')
+if(!g){if(free){index=draft.length;draft.push(xy(e));control=false;draw()}return}
+index=+g.dataset.node;control=!!+g.dataset.mode;drag={id:e.pointerId};map.setPointerCapture(e.pointerId);draw();return}
+let g=e.target.closest('[data-i]');sel=g?+g.dataset.i:-1;if(g){map.setPointerCapture(e.pointerId);let p=point(e);drag={id:e.pointerId,x:p.x-cur().x,y:p.y-cur().y}}draw()}
+
+map.onpointermove=e=>{if(drag?.id!==e.pointerId)return
+if(drag.pane)return movePane(e)
+if(draft){let a=draft[index],b=next(draft,index),pt=xy(e)
+if(control){let m=mid(a,b);a[2]=pt.map((v,i)=>bound(2*v-m[i],-Math.sqrt(a[i]*b[i]),1+Math.sqrt((1-a[i])*(1-b[i]))))}
+else {a[0]=pt[0];a[1]=pt[1]}
+draw();return}
+if(!drag.moved){record();drag.moved=true}let p=point(e),o=cur();o.x=p.x-drag.x;o.y=p.y-drag.y;clamp(o);draw()}
+map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>{if(drag?.id===e.pointerId){drag=null;finish()}}
+for(let k of [0,1])$(k?'b':'a').onclick=()=>{state.k=k;sel=0;finish()}
+$('copy').onclick=()=>{if(confirm('Remplacer le contenu de l’autre plan par cette disposition ?')){record();state.k=1-state.k;state.plans[state.k]=structuredClone(state.plans[1-state.k]);finish()}}
+$('undo').onclick=()=>{state=JSON.parse(hist.pop());sel=0;finish()}
+$('clearPlan').onclick=()=>{if(confirm('Retirer tous les meubles de ce plan ?')){record();list().length=0;finish()}}
+$('del').onclick=()=>{record();list().splice(sel,1);sel=-1;finish()}
+
+function turn(v,save=true){if(!cur())return;if(save)record();cur().a=((Math.round(v)%360)+360)%360;clamp(cur());save?finish():draw()}
+$('minus').onclick=()=>turn(cur().a-15);$('plus').onclick=()=>turn(cur().a+15)
+$('angle').onchange=e=>turn(+e.target.value)
+let sliding=false
+$('slider').oninput=e=>{if(!sliding)record();sliding=true;turn(+e.target.value,false)}
+$('slider').onchange=()=>{sliding=false;finish()}
+function begin(ps,f=false){draft=structuredClone(ps);free=f;index=0;control=false;draw()}
+$('outline').onclick=()=>begin(state.wall)
+$('rect').onclick=()=>begin(rectangle())
+$('ell').onclick=()=>begin([[0,0],[1,0],[1,.55],[.62,.55],[.62,1],[0,1]])
+$('oval').onclick=()=>begin(Array.from({length:8},(_,i)=>{let a=i*Math.PI/4,b=a+Math.PI/8,r=.5/Math.cos(Math.PI/8);return [.5+.5*Math.cos(a),.5+.5*Math.sin(a),[.5+r*Math.cos(b),.5+r*Math.sin(b)]]}))
+$('free').onclick=()=>begin([],true)
+$('bend').onclick=()=>{free=false;draw()}
+$('back').onclick=()=>{draft=null;draw()}
+$('straight').onclick=()=>{draft[index].length=2;draw()}
+$('split').onclick=()=>{let a=draft[index],b=next(draft,index),c=ctrl(a,b),m=mid(mid(a,b),c);if(a[2]){a[2]=mid(a,c);m[2]=mid(c,b)}draft.splice(++index,0,m);control=false;draw()}
+$('remove').onclick=()=>{draft.splice(index,1);index=Math.max(0,index-1);control=false;draw()}
+$('ok').onclick=()=>{let ps=contour(draft);if(invalid(ps))return alert('Place au moins trois sommets et évite les murs qui se croisent ou se touchent.');if(ps.some(([x,y])=>x<-.001||x>state.W+.001||y<-.001||y>state.H+.001))return alert('Une courbe dépasse le cadre. Ramène son point bleu vers l’intérieur.');record();state.wall=draft;if(!keepPanes()){state=JSON.parse(hist.pop());return}draft=null;finish()}
+catalog.forEach(([n],i)=>$('type').add(new Option(n,i)))
+function dims(w,h){$('w').value=w;$('h').value=h}
+$('type').onchange=()=>dims(...catalog[$('type').value].slice(1))
+for(let id of ['room','add','edit'])$(id).onclick=()=>{mode=id;$('heading').textContent={room:'Cadre des deux plans (cm)',edit:'Dimensions du meuble',add:'Ajouter un meuble'}[id];$('type').hidden=id!=='add';$('type').value=0;if(id==='room')dims(state.W,state.H);else if(id==='edit')dims(cur().w,cur().h);else $('type').onchange();$('modal').showModal()}
+$('cancel').onclick=()=>$('modal').close()
+$('form').onsubmit=e=>{e.preventDefault();let w=+$('w').value,h=+$('h').value
+
+if(mode==='room'){record();state.W=w;state.H=h;if(!keepPanes()){state=JSON.parse(hist.pop());return}state.plans.flat().forEach(clamp)}
+else{record();if(mode==='add')sel=list().push({...item(+$('type').value,state.W/2,state.H/2),a:0})-1;let o=cur();o.w=w;o.h=h;clamp(o)}
+$('modal').close();finish()}
+draw()
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{$('save').textContent='Mode hors ligne indisponible'})
+</script></html>
