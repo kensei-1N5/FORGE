@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forge · Forma</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/canape-180.png"><link rel="icon" href="./icons/canape-192.png">
+<link rel="apple-touch-icon" href="./canape-180.png"><link rel="icon" href="./canape-192.png">
 <meta name="theme-color" content="#121519"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Forge">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:920px;padding:18px;color:#213e37;background:#f7f9f8;font:16px system-ui}header,section,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}strong{font:bold 30px Georgia;letter-spacing:-1px}button,input,select{font:inherit;color:inherit;padding:11px;border:1px solid #d5dfda;border-radius:11px;background:white;cursor:pointer}button{font-size:14px;font-weight:600}button:active{transform:scale(.97)}.on,b{background:#155946;color:white;border-color:#155946}b{padding:5px 9px;border-radius:9px;font:24px system-ui}main,section{background:white;border:1px solid #dce5df;border-radius:18px;padding:14px}nav button:last-child{margin-left:auto}svg{display:block;width:100%;height:min(53vh,65vw);min-height:290px;touch-action:none;user-select:none;background:radial-gradient(#dce5df 1px, transparent 1px) center/16px 16px;margin:12px auto}g[data-i]{cursor:grab}section{margin-top:12px}#title{width:100%;font-weight:650}footer{margin-top:14px}small{color:#506861}dialog{border:none;border-radius:18px;color:inherit;width:min(360px,94%);padding:22px}dialog::backdrop{background:#14393266}input,select{width:100%;margin:5px 0 12px}h3{margin-top:0}#note{display:block;text-align:center}#del{color:#ad3932}button:disabled{opacity:.45}@media(max-width:540px){body{padding:12px}main,section{padding:10px}button{padding:10px 8px}nav{gap:4px}svg{height:83vw}}
@@ -8,24 +8,47 @@
 body{background:#121519;color:#f4f6fa}main,section,dialog{background:#1d2127;border-color:#343940;color:#fff}button,input,select{background:#292f37;color:#f7f7f7;border-color:#404751}strong{font:900 24px system-ui;letter-spacing:1px}strong span{color:#ff994b;font-weight:500;font-size:17px}small{color:#c1cbd6}svg{background:radial-gradient(#37414e 1px, transparent 1px) center/18px 18px;border-radius:12px;margin:6px auto;height:min(50vh,78vw)}.on{background:#ff913e;color:#191715;border-color:#ff913e}#del{color:#ffaaa0}#title{width:auto;margin-right:auto}#turn, #walls,#editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%}input[type=range]{accent-color:#ff913e;flex:1;min-width:80px;padding:0;margin:0;height:36px}#angle{width:72px;margin:0;padding:8px} [hidden]{display:none!important}#editor button{flex:auto}#note{min-height:22px;font-size:14px}#editors{margin-top:8px}#tools button{flex:auto}header{margin-bottom:14px}#walls{margin-top:8px}#walls button{flex:auto}
 @media(max-width:540px){#title{width:100%}strong{font-size:20px}strong span{font-size:15px}#turn button{padding:9px 5px}}
 #glass{width:100%}#paneFields{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}#paneFields label{flex:1;font-size:14px}#paneLabel{width:100%}#paneFields input{margin-bottom:0}#windows{color:#a7eaff}header strong{display:flex;align-items:center;gap:6px}header img{border-radius:8px}
-</style>
-<header><strong><img alt="" width="32" height="32" src="./icons/canape-192.png">FORGE <span>/ Forma</span></strong><button id="room"></button></header>
-<main><nav id="plans"><button id="a">Plan A</button><button id="b">Plan B</button><button id="copy"></button><button id="undo" aria-label="Annuler">↶</button></nav>
 
-<div id="editor" hidden><button id="rect">Rectangle</button><button id="ell">En L</button><button id="oval">Ovale</button><button id="free">Tracé libre</button></div>
+#libraryBar{margin:0 0 12px;flex-wrap:nowrap}#current{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#undo{border-radius:50%;width:42px;height:42px;padding:8px;display:grid;place-items:center}
+#undo svg{margin:0;background:none;width:24px;height:24px;min-height:0}
+.pair{display:flex;gap:8px;margin:10px 0;align-items:center}.pair>*{min-width:0;flex:1}.pair button:first-child{flex:2;overflow-wrap:anywhere}
+#glass select{width:auto;flex:1;min-width:110px;margin:0}#entries button+button{flex:none;color:#ffa794}dialog{max-height:88dvh;overflow:auto}#dirs{display:flex;gap:4px}#dirs button{flex:1;padding:9px 2px}
+#map{-webkit-touch-callout:none;-webkit-user-select:none}#map [data-part],#map [data-pane]{cursor:pointer}
+</style>
+<header><strong><img alt="" width="32" height="32" src="./canape-192.png">FORGE <span>/ Forma</span></strong><button id="room"></button></header>
+<nav id="libraryBar"><button id="library">Mes pièces</button><span id="current"></span><button id="saveRoom">Enregistrer</button></nav>
+<dialog id="rooms"><h3>Mes pièces</h3><div id="entries"></div><button id="newRoom" class="on">＋ Nouvelle pièce</button> <button id="closeRooms">Fermer</button></dialog>
+<dialog id="naming"><form id="names"><h3 id="nameHeading"></h3><label>Nom de la pièce<input required maxlength="45" id="roomName" placeholder="Salon"></label><button class="on">Enregistrer</button> <button type="button" id="copyRoom">Créer une copie</button> <button type="button" id="cancelName">Annuler</button></form></dialog>
+<dialog id="partition"><form id="partForm"><h3>Mur intérieur</h3>
+<label>Longueur (cm)<input id="length" type="number" step="0.1" min="1" required></label>
+<label>Angle (°) · 0 → &nbsp; 90 ↓<input id="direction" type="number" step="any" value="0" required></label>
+<div class="pair"><label>Départ X (cm)<input type="number" step="any" id="px" min="0" required></label><label>Départ Y (cm)<input type="number" step="any" id="py" min="0" required></label></div>
+<small>Origine en haut à gauche. Tu peux ensuite déplacer le mur sur le plan.</small><p><button class="on">Valider</button> <button type="button" id="deletePart">Retirer</button> <button type="button" id="cancelPart">Annuler</button></p></form></dialog>
+<dialog id="chain"><h3>Contour sur mesure</h3>
+<svg id="mini" style="height:145px;min-height:0"></svg>
+<small id="summary"></small>
+<form id="segment"><div class="pair"><label>Longueur (cm)<input type="number" id="cm" min="1" max="3000" step="0.1" required></label><label>Angle (°)<input type="number" step="any" id="degrees" value="0" required></label></div>
+<div id="dirs"><button type="button">→ 0°</button><button type="button">↓ 90°</button><button type="button">← 180°</button><button type="button">↑ 270°</button></div>
+<p><button class="on">＋ Ajouter le mur</button> <button type="button" id="pop">Retirer le dernier</button></p></form>
+<small>Le dernier mur rejoint le départ. Ce contour remplace les murs extérieurs des deux plans.</small>
+<p><button class="on" id="build">Fermer le contour</button> <button id="cancelChain">Annuler</button></p></dialog>
+<main><nav id="plans"><button id="a">Plan A</button><button id="b">Plan B</button><button id="copy"></button><button id="undo" aria-label="Annuler la dernière action" title="Annuler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 6 6q0 3-3 5"/></svg></button></nav>
+
+<div id="editor" hidden><button class="on" id="measure">Mur par mur</button><button id="rect">Rectangle</button><button id="ell">En L</button><button id="oval">Ovale</button><button id="free">Tracé libre</button></div>
 <svg id="map"></svg><small id="note"></small>
 
 <div id="walls" hidden><button id="bend">Courber les murs</button><button id="split">＋ Sommet</button><button id="straight">Redresser</button><button id="remove">Retirer</button><button id="back">Annuler</button><button class="on" id="ok">Appliquer</button></div></main>
 <section id="tools"><span id="title"></span><button class="on" id="add">＋ Meuble</button><button id="windows">Fenêtres</button><button id="edit">Modifier</button><button id="del">Retirer</button>
 <div id="turn"><button id="minus">−15°</button><input id="slider" type="range" min="0" max="359" aria-label="Rotation"><button id="plus">+15°</button><input id="angle" aria-label="Angle en degrés" type="number" inputmode="numeric" min="0" max="359">°</div></section>
-<section id="glass" hidden><button id="again">＋ Fenêtre</button><button id="done" class="on">Terminer</button><small>Les fenêtres sont communes aux deux plans.</small>
+<section id="glass" hidden><select id="wallPick" aria-label="Mur choisi"></select><button class="on" id="again">＋ Fenêtre</button><button id="done" class="on">Terminer</button><small>Les fenêtres sont communes aux deux plans.</small>
 <form id="paneFields" hidden><strong id="paneLabel" style="font:600 16px system-ui"></strong>
 <label>Largeur (cm)<input type="number" required min="1" id="paneW"></label>
 <label>Départ (cm)<input type="number" required min="0" id="paneO"></label>
 <button class="on">Appliquer</button><button type="button" id="discard">Retirer</button>
 <small>Départ mesuré depuis le début du mur, dans le sens du tracé.</small></form></section>
-<footer id="foot"><button id="outline">Modifier les murs</button><button id="clearPlan">Vider ce plan</button><small id="save"></small><small>v1.2</small></footer>
-<dialog id="modal"><form id="form"><h3 id="heading"></h3><select id="type" aria-label="Meuble"></select><label>Largeur (cm)<input id="w" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" type="number" min="1" max="3000" required></label><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
+<footer id="foot"><button class="on" id="addPart">＋ Mur</button><button id="outline">Modifier les murs</button><button id="clearPlan">Vider ce plan</button><small id="save"></small><small>v1.3.1</small></footer>
+<dialog id="modal"><form id="form"><h3 id="heading"></h3><select id="type" aria-label="Meuble"></select><label>Largeur (cm)<input id="w" step="any" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" step="any" type="number" min="1" max="3000" required></label><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id),map=$('map'),catalog=[['Canapé',220,90],['Table basse',110,55],['Meuble TV',165,40],['Fauteuil',80,80],['Plante',48,48],['Table',140,80],['Chaise',45,45],['Lit',160,200],['Bureau',120,60],['Armoire',180,60],['Commode',95,45],['Autre',70,50]]
 function item(t,x,y,r=0){return {t,x,y,r,w:catalog[t][1],h:catalog[t][2]}}
@@ -57,7 +80,7 @@ function corners(o){let c=Math.cos(rad(o.a)),s=Math.sin(rad(o.a));return [[-1,-1
 function overlap(a,b){return [a,b].every((q,i)=>q.every((p,j)=>(i?a:b).some(v=>cross(p,next(q,j),v)>1e-6)))}
 function outside(q,ps){return q.some((a,i)=>{let b=next(q,i);return !inside(ps,a)||!inside(ps,mid(a,b))||ps.some((c,j)=>passes(a,b,c,next(ps,j)))})}
 function record(){hist.push(JSON.stringify(state));if(hist.length>60)hist.shift()}
-function finish(){try{localStorage.forge1=JSON.stringify(state);$('save').textContent='Enregistré sur ce navigateur'}catch{$('save').textContent='Sauvegarde locale indisponible'}draw()}
+function finish(){persist();draw()}
 function shape(t){
 const rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
 let wood='#dbac7e',s='#83ac9d',light='#b1cfc1',out=rect(1,1,98,98,wood)
@@ -76,10 +99,131 @@ function dot(v,t){let x=v[0]*state.W,y=v[1]*state.H,r=p*.24
 return `<g transform="translate(${x} ${y})" data-node="${i}" data-mode="${t}"><circle r="${r}" fill="${t?'#39bdd5':'#ff903c'}" stroke="${i===index&&!!t===control?'#121519':'white'}" stroke-width="${r*.32}"/><circle r="${r*2.35}" fill="transparent"/></g>`}
 return (free?'':dot(c,1))+dot(a,0)}).join('')}
 state.windows??=[]
+state.parts??=[]
+let book={active:0,rooms:[{name:'Ma pièce',data:state}]}
+try{let old=JSON.parse(localStorage.forgeRooms13);if(old?.rooms?.[old.active]){book=old;state=book.rooms[book.active].data}}catch{}
+function persist(){
+ book.rooms[book.active].data=state
+ try{localStorage.forgeRooms13=JSON.stringify(book);$('save').textContent='Enregistré sur ce navigateur';return true}
+ catch{$('save').textContent='Sauvegarde impossible';alert('Stockage local indisponible. Les changements ne sont pas enregistrés.');return false}
+}
+function switchTo(i){
+ book.active=i;state=book.rooms[i].data;hist=[];sel=0;drag=null;glazing=false;win=-1;draft=null
+ $('rooms').close();finish()
+}
+function entries(){
+ $('entries').replaceChildren()
+ book.rooms.forEach(({name,data},i)=>{
+ let row=document.createElement('div'),open=document.createElement('button'),remove=document.createElement('button')
+ row.className='pair';open.textContent=(book.active===i?'✓ ':'')+name+' · '+data.W+' × '+data.H+' cm'
+ open.onclick=()=>switchTo(i);remove.textContent='Supprimer';remove.disabled=book.rooms.length===1
+ remove.onclick=()=>{if(!confirm('Supprimer « '+name+' » et ses deux plans ?'))return
+ book.rooms.splice(i,1);switchTo(i<book.active?book.active-1:Math.min(book.active,book.rooms.length-1))}
+ row.append(open,remove);$('entries').append(row)
+ })
+}
+$('library').onclick=()=>{entries();$('rooms').showModal()}
+$('closeRooms').onclick=()=>$('rooms').close()
+let creating=false
+function naming(fresh){
+ creating=fresh;$('nameHeading').textContent=fresh?'Nouvelle pièce':'Enregistrer la pièce'
+ $('roomName').value=fresh?'':book.rooms[book.active].name;$('copyRoom').hidden=fresh
+ $('naming').showModal();$('roomName').select()
+}
+$('newRoom').onclick=()=>{$('rooms').close();naming(true)}
+$('saveRoom').onclick=()=>naming(false)
+$('cancelName').onclick=()=>$('naming').close()
+function storeRoom(copy){
+ let name=$('roomName').value.trim()
+ if(!name)return alert('Indique un nom.')
+ if(book.rooms.some((r,i)=>(creating||copy||i!==book.active)&&r.name.toLowerCase()===name.toLowerCase()))return alert('Choisis un autre nom pour cette pièce.')
+ $('naming').close()
+ if(!creating&&!copy){book.rooms[book.active].name=name;finish();return}
+ book.rooms[book.active].data=state
+ let data=creating?{W:500,H:400,wall:rectangle(),plans:[[],[]],windows:[],parts:[],k:0}:structuredClone(state)
+ book.rooms.push({name,data});switchTo(book.rooms.length-1)
+}
+$('names').onsubmit=e=>{e.preventDefault();storeRoom(false)}
+$('copyRoom').onclick=()=>storeRoom(true)
+let chainPts=[]
+function preview(){
+ let xs=chainPts.map(p=>p[0]),ys=chainPts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,p=Math.max(w,h,1)/10
+ $('mini').setAttribute('viewBox',[x-p,y-p,w+2*p,h+2*p].join(' '))
+ let end=chainPts.at(-1),d=Math.hypot(...end)
+ $('mini').innerHTML='<polyline points="'+chainPts.join(' ')+'" fill="none" stroke="#ff903c" stroke-width="'+p*.26+'"/><line x1="'+end[0]+'" y1="'+end[1]+'" x2="0" y2="0" stroke="white" stroke-dasharray="'+p/2+'" stroke-width="'+p*.15+'"/><circle cx="'+end[0]+'" cy="'+end[1]+'" r="'+p*.45+'" fill="#56d8ff"/>'
+ $('summary').textContent=(chainPts.length-1)+' mur(s) · fermeture '+(+d.toFixed(1))+' cm'
+ $('pop').disabled=chainPts.length<2;$('build').disabled=chainPts.length<3
+ return {x,y,w,h,d}
+}
+$('measure').onclick=()=>{chainPts=[[0,0]];$('degrees').value=0;$('cm').value='';preview();$('chain').showModal()}
+Array.from($('dirs').children).forEach((b,i)=>b.onclick=()=>$('degrees').value=i*90)
+$('segment').onsubmit=e=>{e.preventDefault()
+ let l=+$('cm').value,a=rad(+$('degrees').value),[x,y]=chainPts.at(-1)
+ chainPts.push([x+l*Math.cos(a),y+l*Math.sin(a)].map(q=>+q.toFixed(8)))
+ $('degrees').value=(+$('degrees').value+90)%360;preview();$('cm').select()}
+$('pop').onclick=()=>{chainPts.pop();preview()}
+$('cancelChain').onclick=()=>$('chain').close()
+$('build').onclick=()=>{
+ let {x,y,w,h,d}=preview(),pts=d<.00001?chainPts.slice(0,-1):chainPts
+ if(invalid(pts)||w<1||h<1||w>3000||h>3000)return alert('Vérifie le tracé et les intersections. Dimensions maximales de 30 m par côté.')
+ record();state.W=w;state.H=h;replaceOutline(pts.map(([a,b])=>[(a-x)/w,(b-y)/h]))
+ if(!checkParts()||!keepPanes()){state=JSON.parse(hist.pop());book.rooms[book.active].data=state;draw();return}
+ state.plans.flat().forEach(clamp);draft=null;$('chain').close();finish()
+}
+let partIndex=-1
+function ends(o){return [[o.x,o.y],[o.x+o.l*Math.cos(rad(o.a)),o.y+o.l*Math.sin(rad(o.a))]]}
+function fits(o){
+ const ps=contour(state.wall),[a,b]=ends(o)
+ return inside(ps,a)&&inside(ps,b)&&inside(ps,mid(a,b))&&!ps.some((v,i)=>passes(a,b,v,next(ps,i)))
+}
+function checkParts(){
+ if(state.parts.every(fits))return true
+ alert('Un mur intérieur dépasse le nouveau contour. Déplace-le ou retire-le avant de modifier la pièce.');return false
+}
+function editPart(i){
+ partIndex=i
+ let o=state.parts[i]||{x:0,y:Math.round(state.H/2),l:Math.min(150,Math.floor(state.W)),a:0}
+ $('length').value=o.l;$('direction').value=o.a;$('px').value=o.x;$('py').value=o.y;$('deletePart').hidden=i<0;$('partition').showModal()
+}
+$('addPart').onclick=()=>editPart(-1)
+$('cancelPart').onclick=()=>$('partition').close()
+$('partForm').onsubmit=e=>{e.preventDefault()
+ let o={l:+$('length').value,a:+$('direction').value,x:+$('px').value,y:+$('py').value}
+ if(!fits(o))return alert('Ce mur dépasse la pièce. Ajuste son départ, sa longueur ou son angle.')
+ record();if(partIndex<0)state.parts.push(o);else state.parts[partIndex]=o
+ if(!keepPanes()){state=JSON.parse(hist.pop());book.rooms[book.active].data=state;draw();return}
+ $('partition').close();finish()}
+$('deletePart').onclick=()=>{let id=state.wall.length+partIndex
+ if(state.windows.some(x=>x.wall===id)&&!confirm('Retirer ce mur et ses fenêtres ?'))return
+ record();state.windows=state.windows.filter(x=>x.wall!==id);for(let x of state.windows)if(x.wall>id)x.wall--
+ state.parts.splice(partIndex,1);$('partition').close();finish()}
+function partitions(p){
+ return state.parts.map((o,i)=>{
+ let [a,b]=ends(o),[x,y]=mid(a,b)
+ return `<g data-part="${i}"><polyline points="${a} ${b}" stroke="#394656" stroke-width="${p*.23}"/><polyline points="${a} ${b}" stroke="transparent" stroke-width="${p*.68}"/><text x="${x}" y="${y-p*.24}" text-anchor="middle" font-size="${p*.43}" stroke="#fff4e2" stroke-width="${p*.11}" paint-order="stroke" fill="#192531">${o.l} cm</text></g>`
+ }).join('')
+}
+function wallNumbers(p){
+ return walls().map(({segments,length},i)=>{
+ let s=segments.find(z=>z.start+z.l>=length/2);if(!s)return ''
+ let t=(length/2-s.start)/s.l
+ return `<g pointer-events="none" transform="translate(${s.u[0]+s.dx*t} ${s.u[1]+s.dy*t})"><circle r="${p*.32}" fill="#173340" stroke="#85ebff" stroke-width="${p*.04}"/><text fill="white" font-size="${p*.44}" text-anchor="middle" dy=".35em">${i+1}</text></g>`
+ }).join('')
+}
+function addPane(){
+ let wall=+$('wallPick').value||0,end=Math.floor(walls()[wall].length+1e-6),start=0,best=0,at=0
+ for(let q of [...state.windows.filter(x=>x.wall===wall).sort((a,b)=>a.offset-b.offset),{offset:end,width:0}]){
+ if(q.offset-start>best){best=q.offset-start;at=start}start=q.offset+q.width
+ }
+ if(best<1)return alert('Ce mur est plein. Choisis un autre mur.')
+ let width=Math.min(120,best)
+ record();win=state.windows.push({wall,width,offset:at+Math.floor((best-width)/2)})-1;finish()
+}
+
 let glazing=false,win=-1
-function walls(){
- const pts=contour(state.wall);let n=0
- return state.wall.map(a=>{
+function walls(outline=state.wall){
+ const pts=contour(outline);let n=0
+ return outline.map(a=>{
  const count=a[2]?40:1,segments=[];let length=0
  for(let j=0;j<count;j++,n++){
  const u=pts[n],v=next(pts,n),dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)
@@ -87,7 +231,9 @@ function walls(){
  length+=l
  }
  return {segments,length}
- })
+ }).concat(state.parts.map(o=>{
+ let [u,v]=ends(o);return {length:o.l,segments:[{u,dx:v[0]-u[0],dy:v[1]-u[1],l:o.l,start:0}]}
+ }))
 }
 function nearest(pt){
  let best={dist:Infinity}
@@ -111,13 +257,14 @@ function validPane(x,i,edges=walls()){
  return x.width>=1&&x.offset>=0&&edges[x.wall]&&x.offset+x.width<=edges[x.wall].length+1e-6&&!state.windows.some((q,j)=>j!==i&&x.wall===q.wall&&x.offset<q.offset+q.width&&q.offset<x.offset+x.width)
 }
 function renderPanes(p){
- let edges=walls()
+ let edges=walls(draft||state.wall)
  return state.windows.map((x,i)=>{
- let points=panePath(edges[x.wall],x)
- const line=(color,w)=>'<polyline points="'+points+'" stroke="'+color+'" stroke-width="'+p*w+'"/>'
- return '<g fill="none" data-pane="'+i+'">'+line(glazing&&i===win?'#ff9334':'#09647c',.41)+line('#c9f5ff',.26)+line('#2097b9',.055)+(glazing?line('transparent',.96):'')+'</g>'
+ if(!edges[x.wall])return '';let points=panePath(edges[x.wall],x)
+ const line=(color,w)=>'<polyline points="'+points+'" stroke="'+color+'" stroke-width="'+Math.max(p*w,p*.09)+'"/>'
+ return '<g fill="none" data-pane="'+i+'">'+line(glazing&&i===win?'#ff9334':'#006286',.52)+line('#c9f5ff',.34)+line('#2097b9',.055)+(glazing?line('transparent',1.18):'')+'</g>'
  }).join('')
 }
+$('wallPick').onchange=()=>{win=-1;draw()}
 function panePanel(){
  $('glass').hidden=!glazing
  if(!glazing)return
@@ -125,20 +272,24 @@ function panePanel(){
  const x=state.windows[win]
  $('paneFields').hidden=!x
  $('note').style.color='#bcefff'
- $('note').textContent=x?'Fais glisser la fenêtre ou ajuste ses mesures.':'Touche un mur pour placer une fenêtre ou sélectionne une fenêtre bleue.'
+ $('note').textContent=x?'Fais glisser la fenêtre ou ajuste ses mesures.':'Choisis un mur puis + Fenêtre, ou touche directement le mur.'
  if(x){
- $('paneW').value=x.width;$('paneO').value=x.offset
+ $('wallPick').value=x.wall; $('paneW').value=x.width;$('paneO').value=x.offset
  $('paneLabel').textContent='Mur '+(x.wall+1)+' · '+Math.round(walls()[x.wall].length)+' cm'
  }
 }
-function glassMode(i=-1){glazing=true;win=i;draw()}
+function glassMode(i=-1){
+ glazing=true;win=i
+ $('wallPick').replaceChildren(...walls().map((w,j)=>new Option('Mur '+(j+1)+' · '+Math.floor(w.length+1e-6)+' cm',j)))
+ $('wallPick').value=state.windows[i]?.wall??0;draw()
+}
 $('windows').onclick=()=>glassMode()
-$('again').onclick=()=>glassMode()
+$('again').onclick=addPane
 $('done').onclick=()=>{glazing=false;win=-1;draw()}
 $('discard').onclick=()=>{record();state.windows.splice(win,1);win=-1;finish()}
 $('paneFields').onsubmit=e=>{
  e.preventDefault()
- let x={wall:state.windows[win].wall,width:+$('paneW').value,offset:+$('paneO').value}
+ let x={wall:+$('wallPick').value,width:+$('paneW').value,offset:+$('paneO').value}
  if(!validPane(x,win))return alert('Vérifie les mesures. La fenêtre dépasse le mur ou en recouvre une autre.')
  record();state.windows[win]=x;finish()
 }
@@ -146,7 +297,7 @@ function placePane(e,node){
  let hit=nearest(point(e))
  if(node)win=+node.dataset.pane
  else{
- if(hit.dist>Math.max(state.W,state.H)/14){glassMode();return}
+ if(hit.dist>Math.max(state.W,state.H)/10){$('note').textContent='Touche le bord de la pièce ou utilise + Fenêtre.';return}
  let start=0,end=Math.floor(walls()[hit.wall].length+1e-6)
  for(let x of state.windows.filter(x=>x.wall===hit.wall)){
  if(hit.d>=x.offset+x.width)start=Math.max(start,x.offset+x.width)
@@ -167,6 +318,14 @@ function movePane(e){
  if(!drag.moved){record();drag.moved=true}
  state.windows[win]=candidate;draw()
 }
+function replaceOutline(outline){
+ const n=state.wall.length
+ for(let x of state.windows){
+ if(x.wall>=n)x.wall+=outline.length-n
+ else if(x.wall>=outline.length)x.wall=-1
+ }
+ state.wall=outline
+}
 function keepPanes(){
  const edges=walls()
  if(state.windows.every((x,i)=>validPane(x,i,edges)))return true
@@ -175,20 +334,26 @@ function keepPanes(){
 }
 
 function draw(){
+$('current').textContent=book.rooms[book.active].name
+$('libraryBar').hidden=!!draft||glazing
+
 let {W,H,k}=state,p=Math.max(W,H)/11,conflict=false,ps=contour(draft||state.wall),boxes=list().map(corners)
 $('plans').hidden=$('tools').hidden=$('foot').hidden=!!draft
 $('editor').hidden=$('walls').hidden=!draft
 $('room').disabled=!!draft
 map.setAttribute('viewBox',[-p,-p,W+1.6*p,H+1.6*p].join(' '))
-map.innerHTML='<defs><pattern id="floor" width="100" height="40" patternUnits="userSpaceOnUse"><rect width="100" height="40" fill="#faf1e1"/><path d="M0 0H100M0 20H100M25 0V20M75 20V40" stroke="#ebdac0"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="#ffffff08" stroke="#718094" stroke-dasharray="6 6"/><polygon points="'+ps.join(' ')+'" fill="url(#floor)" stroke="#abb8c6" stroke-width="'+p/5+'"/><g text-anchor="middle" fill="#d2dbe4" font-size="'+p*.48+'"><text x="'+W/2+'" y="'+(-p*.36)+'">'+W+' cm</text><text transform="translate('+(-p*.36)+' '+H/2+') rotate(-90)">'+H+' cm</text></g>'+ (draft?handles(p):list().map((o,i)=>{
+map.innerHTML='<defs><pattern id="floor" width="100" height="40" patternUnits="userSpaceOnUse"><rect width="100" height="40" fill="#faf1e1"/><path d="M0 0H100M0 20H100M25 0V20M75 20V40" stroke="#ebdac0"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="#ffffff08" stroke="#718094" stroke-dasharray="6 6"/><polygon points="'+ps.join(' ')+'" fill="url(#floor)" stroke="#abb8c6" stroke-width="'+p/5+'"/><g text-anchor="middle" fill="#d2dbe4" font-size="'+p*.48+'"><text x="'+W/2+'" y="'+(-p*.36)+'">'+W+' cm</text><text transform="translate('+(-p*.36)+' '+H/2+') rotate(-90)">'+H+' cm</text></g>'+ (draft?((draft.length===state.wall.length&&!free?renderPanes(p):'')+handles(p)):list().map((o,i)=>{
 
-let bad=outside(boxes[i],ps)||boxes.some((b,j)=>j!==i&&overlap(boxes[i],b));conflict||=bad
+let bad=state.parts.some(o=>{
+ let [a,b]=ends(o),q=boxes[i]
+ return q.some((v,j)=>passes(v,next(q,j),a,b))||[a,b,mid(a,b)].some(pt=>q.every((v,j)=>cross(v,next(q,j),pt)>1e-6))
+})||outside(boxes[i],ps)||boxes.some((b,j)=>j!==i&&overlap(boxes[i],b));conflict||=bad
 return `<g data-i="${i}" transform="translate(${o.x} ${o.y}) rotate(${o.a})"><rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" fill="transparent" stroke="${bad?'#d73025':sel===i?'#ff8123':'none'}" stroke-width="${p/6}" rx="5"/><g transform="scale(${o.w/100} ${o.h/100}) translate(-50 -50)" stroke="#344939" stroke-opacity=".62" stroke-width="1.3">${shape(o.t)}</g></g>`
-}).join('')+renderPanes(p))
+}).join('')+partitions(p)+renderPanes(p)+(glazing?wallNumbers(p):''))
 
 $('room').textContent='Pièce · '+Number((area(ps)/10000).toFixed(2)).toLocaleString('fr')+' m² ✎'
 if(draft){
-$('bend').hidden=!free;$('bend').disabled=draft.length<3;$('split').disabled=free;$('straight').disabled=!draft[index]?.[2];$('remove').disabled=!draft.length||(!free&&draft.length<=3)
+$('glass').hidden=true;$('bend').hidden=!free;$('bend').disabled=draft.length<3;$('split').disabled=free;$('straight').disabled=!draft[index]?.[2];$('remove').disabled=!draft.length||(!free&&draft.length<=3)
 $('note').textContent=free?'Touche le plan pour placer les sommets dans l’ordre. Le contour se ferme automatiquement.':'Déplace les points orange pour les angles et les bleus pour les courbes. Les deux plans seront modifiés.'
 $('note').style.color='#dae4ed';return}
 $('a').className=k?'':'on';$('b').className=k?'on':'';$('copy').textContent='Copier vers '+(k?'A':'B')
@@ -207,7 +372,9 @@ map.onpointerdown=e=>{
 if(drag)return
 let node=e.target.closest('[data-pane]')
 if(glazing)return placePane(e,node)
-if(node)return glassMode(+node.dataset.pane)
+if(node&&!draft)return glassMode(+node.dataset.pane)
+let part=e.target.closest('[data-part]')
+if(part){let i=+part.dataset.part;drag={id:e.pointerId,part:i,from:point(e),original:{...state.parts[i]}};map.setPointerCapture(e.pointerId);return}
 if(draft){let g=e.target.closest('[data-node]')
 if(!g){if(free){index=draft.length;draft.push(xy(e));control=false;draw()}return}
 index=+g.dataset.node;control=!!+g.dataset.mode;drag={id:e.pointerId};map.setPointerCapture(e.pointerId);draw();return}
@@ -215,12 +382,19 @@ let g=e.target.closest('[data-i]');sel=g?+g.dataset.i:-1;if(g){map.setPointerCap
 
 map.onpointermove=e=>{if(drag?.id!==e.pointerId)return
 if(drag.pane)return movePane(e)
+if(drag.part!=null){
+ let v=point(e),dx=v.x-drag.from.x,dy=v.y-drag.from.y,o=drag.original
+ if(!drag.moved&&Math.hypot(dx,dy)<Math.max(state.W,state.H)/100)return
+ let [a,b]=ends(o),x=bound(Math.round(o.x+dx),Math.max(0,a[0]-b[0]),state.W-Math.max(0,b[0]-a[0])),y=bound(Math.round(o.y+dy),Math.max(0,a[1]-b[1]),state.H-Math.max(0,b[1]-a[1]))
+ let candidate={...o,x,y};if(!fits(candidate))return
+ if(!drag.moved){record();drag.moved=true}state.parts[drag.part]=candidate;draw();return
+}
 if(draft){let a=draft[index],b=next(draft,index),pt=xy(e)
 if(control){let m=mid(a,b);a[2]=pt.map((v,i)=>bound(2*v-m[i],-Math.sqrt(a[i]*b[i]),1+Math.sqrt((1-a[i])*(1-b[i]))))}
 else {a[0]=pt[0];a[1]=pt[1]}
 draw();return}
 if(!drag.moved){record();drag.moved=true}let p=point(e),o=cur();o.x=p.x-drag.x;o.y=p.y-drag.y;clamp(o);draw()}
-map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>{if(drag?.id===e.pointerId){drag=null;finish()}}
+map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>{if(drag?.id===e.pointerId){let old=drag;drag=null;if(old.part!=null&&!old.moved&&e.type==='pointerup')return editPart(old.part);finish()}}
 for(let k of [0,1])$(k?'b':'a').onclick=()=>{state.k=k;sel=0;finish()}
 $('copy').onclick=()=>{if(confirm('Remplacer le contenu de l’autre plan par cette disposition ?')){record();state.k=1-state.k;state.plans[state.k]=structuredClone(state.plans[1-state.k]);finish()}}
 $('undo').onclick=()=>{state=JSON.parse(hist.pop());sel=0;finish()}
@@ -244,7 +418,7 @@ $('back').onclick=()=>{draft=null;draw()}
 $('straight').onclick=()=>{draft[index].length=2;draw()}
 $('split').onclick=()=>{let a=draft[index],b=next(draft,index),c=ctrl(a,b),m=mid(mid(a,b),c);if(a[2]){a[2]=mid(a,c);m[2]=mid(c,b)}draft.splice(++index,0,m);control=false;draw()}
 $('remove').onclick=()=>{draft.splice(index,1);index=Math.max(0,index-1);control=false;draw()}
-$('ok').onclick=()=>{let ps=contour(draft);if(invalid(ps))return alert('Place au moins trois sommets et évite les murs qui se croisent ou se touchent.');if(ps.some(([x,y])=>x<-.001||x>state.W+.001||y<-.001||y>state.H+.001))return alert('Une courbe dépasse le cadre. Ramène son point bleu vers l’intérieur.');record();state.wall=draft;if(!keepPanes()){state=JSON.parse(hist.pop());return}draft=null;finish()}
+$('ok').onclick=()=>{let ps=contour(draft);if(invalid(ps))return alert('Place au moins trois sommets et évite les murs qui se croisent ou se touchent.');if(ps.some(([x,y])=>x<-.001||x>state.W+.001||y<-.001||y>state.H+.001))return alert('Une courbe dépasse le cadre. Ramène son point bleu vers l’intérieur.');record();replaceOutline(draft);if(!checkParts()||!keepPanes()){state=JSON.parse(hist.pop());book.rooms[book.active].data=state;return}draft=null;finish()}
 catalog.forEach(([n],i)=>$('type').add(new Option(n,i)))
 function dims(w,h){$('w').value=w;$('h').value=h}
 $('type').onchange=()=>dims(...catalog[$('type').value].slice(1))
@@ -252,7 +426,7 @@ for(let id of ['room','add','edit'])$(id).onclick=()=>{mode=id;$('heading').text
 $('cancel').onclick=()=>$('modal').close()
 $('form').onsubmit=e=>{e.preventDefault();let w=+$('w').value,h=+$('h').value
 
-if(mode==='room'){record();state.W=w;state.H=h;if(!keepPanes()){state=JSON.parse(hist.pop());return}state.plans.flat().forEach(clamp)}
+if(mode==='room'){record();state.W=w;state.H=h;if(!checkParts()||!keepPanes()){state=JSON.parse(hist.pop());book.rooms[book.active].data=state;return}state.plans.flat().forEach(clamp)}
 else{record();if(mode==='add')sel=list().push({...item(+$('type').value,state.W/2,state.H/2),a:0})-1;let o=cur();o.w=w;o.h=h;clamp(o)}
 $('modal').close();finish()}
 draw()

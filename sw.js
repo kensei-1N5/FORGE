@@ -1,5 +1,5 @@
-const prefix='forge-'+self.registration.scope+'-',key=prefix+'1.2.0'
-const files=['./','./index.html','./manifest.webmanifest','./icons/canape-192.png','./icons/canape-512.png','./icons/canape-180.png']
+const prefix='forge-'+self.registration.scope+'-',key=prefix+'1.3.1'
+const files=['./','./index.html','./manifest.webmanifest','./canape-192.png','./canape-512.png','./canape-180.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
