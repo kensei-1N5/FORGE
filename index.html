@@ -121,6 +121,15 @@ main{background:none;border:0;padding:0}
 #edgeAngle{width:90px}#partDims input{width:100%;margin:4px 0}
 .partBtns button{flex:1;padding:9px 7px}#deletePart{color:#ffa49a}
 #sizePanel #lockLabel{order:1}#sizePanel button{order:2}
+#modal{width:min(420px,95vw);padding:16px}
+#families,#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px}
+#families{grid-template-columns:1fr 1fr 1.35fr}
+#families button{padding:7px 2px;font-size:13px}
+#choices button{font-size:12px;padding:6px 2px;overflow-wrap:anywhere;line-height:1.15;display:flex;align-items:center;flex-direction:column;gap:4px;justify-content:center}
+#choices svg{min-height:0;height:39px;width:62px;background:none;margin:0;touch-action:pan-y;pointer-events:none}
+#choices [aria-pressed=true]{border-color:#ff8b38;background:#482f22;color:#ffbd89}
+#modal h3{margin-bottom:12px}
+#modal .pair input{margin-bottom:2px}
 </style>
 
 <header><strong><img alt="" src="./canape-192.png">FORGE</strong><button id="chooseHome" aria-label="Changer d’habitation"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span id="homeBadge"></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button></header>
@@ -129,7 +138,7 @@ main{background:none;border:0;padding:0}
 <dialog id="pickHome"><h3>Choisir une habitation</h3><div id="homeCards" class="menu"></div><p><button id="manageHomes">Gérer les habitations</button></p><button onclick="this.parentElement.close()">Fermer</button></dialog>
 <dialog id="planMenu"><h3>Options du plan</h3><div class="menu"><button id="saveRoom">Enregistrer, renommer ou déplacer</button><button id="renameEntry">Dupliquer la pièce</button><button id="copy"></button><button id="clearPlan">Vider ce plan</button><button class="close" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
 <dialog id="wallChoices"><h3>Murs</h3><div class="menu"><button id="outline">Tracer ou modifier le contour</button><button id="addPart">Ajouter une cloison intérieure</button><button class="close" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
-<dialog id="prefs"><h3>Réglages</h3><button id="pasteShare">Importer un lien Forge</button><label>Parquet<select id="floorChoice"><option value="dark">Noyer</option><option value="light">Chêne clair</option></select></label><label>Grille de points<input type="checkbox" id="dots"></label><label>Dimensions du plan<input type="checkbox" id="dimensions"></label><p><small>Forge 1.3.9 · Enregistrement local sur cet appareil</small></p><button class="on" onclick="this.parentElement.close()">Terminer</button></dialog>
+<dialog id="prefs"><h3>Réglages</h3><button id="pasteShare">Importer un lien Forge</button><label>Parquet<select id="floorChoice"><option value="dark">Noyer</option><option value="light">Chêne clair</option></select></label><label>Grille de points<input type="checkbox" id="dots"></label><label>Dimensions du plan<input type="checkbox" id="dimensions"></label><p><small>Forge 1.4.0 · Enregistrement local sur cet appareil</small></p><button class="on" onclick="this.parentElement.close()">Terminer</button></dialog>
 <dialog id="rooms"><h3>Mes pièces</h3><select id="homeList" aria-label="Habitation"></select>
 <div id="homeActions"><button id="shareGroup">Partager cette habitation</button><button id="pasteRooms">Importer un lien</button><button id="addHome">＋ Habitation</button><button id="renameHome">Renommer</button><button id="dropHome">Supprimer</button></div>
 <span id="totals"></span><small>Pour déplacer une pièce, ouvre-la, touche « … » puis « Enregistrer, renommer ou déplacer ».</small><div id="entries"></div><button id="newRoom" class="on">＋ Nouvelle pièce</button> <button id="closeRooms">Fermer</button></dialog>
@@ -161,8 +170,8 @@ main{background:none;border:0;padding:0}
 <label>Départ (cm)<input type="number" required min="0" id="paneO"></label>
 <input id="paneSlide" type="range" min="0" step="1" aria-label="Position sur le mur"><small id="paneFeedback" role="status"></small><button class="on">Appliquer</button><button type="button" id="discard">Retirer</button>
 <small>Départ mesuré depuis le point orange.</small></form><small>Commun aux plans A et B</small><button id="done" class="on">Terminer</button></section>
-<nav id="dock"><button id="library"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Pièces</button><button id="planTab"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Plan</button><button id="settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h3m5 0h8M4 17h8m5 0h3M12 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0M17 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/></svg>Réglages</button></nav><footer id="foot"><small id="save"></small><small>v1.3.9</small></footer>
-<dialog id="modal"><form id="form"><h3 id="heading"></h3><select id="type" aria-label="Meuble"></select><label>Largeur (cm)<input id="w" step="any" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" step="any" type="number" min="1" max="3000" required></label><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
+<nav id="dock"><button id="library"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Pièces</button><button id="planTab"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Plan</button><button id="settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h3m5 0h8M4 17h8m5 0h3M12 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0M17 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/></svg>Réglages</button></nav><footer id="foot"><small id="save"></small><small>v1.4.0</small></footer>
+<dialog id="modal"><form id="form"><h3 id="heading"></h3><input type="hidden" id="type"><div id="picker"><div id="families"></div><div id="choices"></div></div><div class="pair"><label>Largeur (cm)<input id="w" step="any" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" step="any" type="number" min="1" max="3000" required></label></div><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
 <dialog id="outgoing"><h3>Partager par lien</h3>
 <div id="scopeChoices" class="menu"><button id="sendRoom"></button><button id="sendHome"></button></div>
 <p id="shareSummary"></p>
@@ -182,7 +191,9 @@ main{background:none;border:0;padding:0}
 <p><small id="importHint"></small></p><button id="acceptShare" class="on">Importer</button></div>
 <p id="errorShare" role="status"></p><button id="cancelShare">Annuler</button></dialog>
 <script>
-const $=id=>document.getElementById(id),map=$('map'),catalog=[['Canapé',220,90],['Table basse',110,55],['Meuble TV',165,40],['Fauteuil',80,80],['Plante',48,48],['Table',140,80],['Chaise',45,45],['Lit',160,200],['Bureau',120,60],['Armoire',180,60],['Commode',95,45],['Autre',70,50]]
+const $=id=>document.getElementById(id),map=$('map'),catalog=[['Canapé',220,90],['Table basse',110,55],['Meuble TV',165,40],['Fauteuil',80,80],['Plante',48,48],['Table',140,80],['Chaise',45,45],['Lit',160,200],['Bureau',120,60],['Armoire',180,60],['Commode',95,45],['Autre',70,50],
+['Plaque de cuisson',60,52],['Évier',80,60],['Réfrigérateur',60,65],['Four',60,60],['Lave-vaisselle',60,60],['Meuble bas',60,60],['Îlot central',160,90],['Évier double',120,60],['Colonne',60,60],
+['Baignoire',170,75],['Douche',90,90],['Lavabo',60,45],['Double vasque',120,50],['WC',38,68],['Lave-linge',60,60],['Sèche-linge',60,60],['Colonne de rangement',40,35],['Sèche-serviettes',50,10]]
 function item(t,x,y,r=0){return {t,x,y,r,w:catalog[t][1],h:catalog[t][2]}}
 let state={W:500,H:400,k:0,plans:[ [item(0,40,22),item(1,95,170),item(2,65,350),item(3,350,125,1),item(4,440,14),item(8,425,260,1)], [item(0,18,80,3),item(1,170,135,1),item(2,455,110,1),item(3,260,295,2),item(4,15,12),item(8,325,8)]]}
 try{state=JSON.parse(localStorage.forge1||localStorage.forma1)||state}catch{}
@@ -318,6 +329,38 @@ else if(t===2)out+=rect(10,32,80,16,'#283932')
 else if(t===8)out+=rect(26,12,48,40,'#46595c')+rect(32,59,36,23,'#fafafa')
 else if(t===1)out+=rect(18,30,26,45,'#fcf3df')+rect(21,24,24,44,'#be6646')
 else if(t===9||t===10)out+=rect(3,5,47,90,'#ecc89f')+rect(50,5,47,90,'#ecc89f')
+else if(t>=12){
+ const white='#fbfaf5',metal='#adbec6',dark='#303944',blue='#c2e4eb',ash='#e0e6e9'
+ const oval=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`
+ const line=(d,c=dark,n=2)=>`<path d="${d}" stroke="${c}" stroke-width="${n}" fill="none" stroke-linecap="round"/>`
+ const base=(c=white)=>rect(1,1,98,98,c,6)
+ const tap=x=>rect(x-4,6,8,22,metal,3)+rect(x-6,7,12,5,white,2)
+ const bowl=(x,w,c)=>rect(x,16,w,74,c,13)+oval(x+w/2,57,3,4,dark)+tap(x+w/2)
+ const panel=rect(9,8,82,17,metal)+rect(15,13,28,7,dark,2)+oval(79,16,5,5,white)
+ const pull=rect(26,86,48,5,dark,2)
+ switch(t){
+ case 12:
+  out=base('#20252a')
+  for(const [x,y,r] of [[26,24,17],[72,24,14],[26,68,14],[72,64,19]])out+=oval(x,y,r,r,'#64707a')+oval(x,y,r-3,r-3,'#22282e')
+  out+=line('M38 92h24','#ff8645',3);break
+ case 13:out=base(ash)+bowl(6,56,metal)+line('M70 25h21M70 37h21M70 49h21M70 61h21M70 73h21',metal,4);break
+ case 14:out=base(metal)+rect(5,5,90,77,ash)+rect(4,82,92,11,white)+rect(12,93,42,5,dark);break
+ case 15:out=base(dark)+rect(7,6,86,63,'#536371')+line('M16 20h68M16 35h68M16 50h68',metal)+rect(5,74,90,17,metal)+oval(16,82,5,5,dark)+oval(84,82,5,5,dark)+rect(24,92,52,5,white);break
+ case 16:out=base(ash)+rect(7,8,86,65,metal)+line('M14 30h72M14 48h72M14 65h72',white,3)+pull+oval(87,88,3,3,'#46af96');break
+ case 17:out=base(wood)+rect(5,5,90,75,'#edd3ae')+pull;break
+ case 18:out=base('#f0e5d3')+rect(4,7,92,86,'#fff7e7')+line('M5 74h90M34 74v19M66 74v19',wood);break
+ case 19:out=base(ash)+bowl(4,44,metal)+bowl(52,44,metal);break
+ case 20:out=base(wood)+rect(5,5,90,90,'#ecc89f')+line('M6 6L50 90 94 6')+pull;break
+ case 21:out=base()+rect(6,10,88,80,ash,28)+rect(9,15,82,70,blue,26)+oval(79,50,2.4,5,dark)+rect(87,44,11,12,metal);break
+ case 22:out=base()+rect(6,6,88,88,blue,3)+line('M7 7L93 93M93 7L7 93','#80b5c6')+oval(50,50,6,6,metal)+line('M5 94H60M94 5V94','#4388a4',4)+rect(32,3,36,6,metal);break
+ case 23:out=base()+bowl(7,86,blue);break
+ case 24:out=base()+bowl(4,44,blue)+bowl(52,44,blue);break
+ case 25:out=oval(50,56,44,42,white)+oval(50,58,33,32,ash)+oval(50,59,25,25,blue)+rect(1,1,98,24,white)+oval(50,12,7,4,metal);break
+ case 26:case 27:out=base()+panel+oval(50,62,33,33,dark)+oval(50,62,26,26,t===26?'#659ab8':'#d6a66f')+line('M32 58Q36 44 49 44',white,4);break
+ case 28:out=base(white)+rect(6,6,88,74,ash)+pull;break
+ case 29:out=rect(6,2,8,96,metal)+rect(86,2,8,96,metal)+rect(1,30,98,42,white);break
+ }
+}
 return out}
 
 function handles(p){
@@ -1044,10 +1087,33 @@ $('straight').onclick=()=>{draft[index].length=2;draw()}
 $('split').onclick=()=>{let a=draft[index],b=next(draft,index),c=ctrl(a,b),m=mid(mid(a,b),c);if(a[2]){a[2]=mid(a,c);m[2]=mid(c,b)}draft.splice(++index,0,m);control=false;draw()}
 $('remove').onclick=()=>{draft.splice(index,1);index=Math.max(0,index-1);control=false;draw()}
 $('ok').onclick=()=>{if(!free&&wallDirty){$('sizePanel').requestSubmit();if(wallDirty)return}let ps=contour(draft);if(invalid(ps))return alert('Place au moins trois sommets et évite les murs qui se croisent ou se touchent.');const box=extent(ps);if(box.W<1||box.H<1||Math.max(box.W,box.H)>3000.00001)return alert('Dimensions hors limites.');record();state.W=box.W;state.H=box.H;replaceOutline(normalizeRoom(realNodes(),box));if(!checkParts()||!keepPanes()||!refit()){state=JSON.parse(hist.pop());book.rooms[book.active].data=state;return}draft=null;resetCamera();finish()}
-catalog.forEach(([n],i)=>$('type').add(new Option(n,i)))
+let family=0
+function showFamily(n){
+ family=n
+ const starts=[0,12,21,catalog.length]
+ $('families').replaceChildren(...['Meubles','Cuisine','Salle de bain'].map((title,i)=>{
+  const btn=document.createElement('button')
+  btn.type='button';btn.textContent=title;btn.className=i===n?'on':''
+  btn.setAttribute('aria-pressed',String(i===n))
+  btn.onclick=()=>{if(i!==family)showFamily(i)}
+  return btn
+ }))
+ const cards=catalog.slice(starts[n],starts[n+1]).map(([title,w,h],j)=>{
+  const t=starts[n]+j,btn=document.createElement('button')
+  btn.type='button'
+  btn.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}"><g transform="scale(${w/100} ${h/100})" stroke="#344939" stroke-opacity=".62" stroke-width="1.3">${shape(t)}</g></svg><span>${title}</span>`
+  btn.onclick=()=>{
+   $('type').value=t;dims(w,h)
+   cards.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  }
+  return btn
+ })
+ $('choices').replaceChildren(...cards)
+ cards[0].onclick()
+}
 function dims(w,h){$('w').value=w;$('h').value=h}
-$('type').onchange=()=>dims(...catalog[$('type').value].slice(1))
-for(let id of ['room','add','edit'])$(id).onclick=()=>{mode=id;$('heading').textContent={room:'Cadre des deux plans (cm)',edit:'Dimensions du meuble',add:'Ajouter un meuble'}[id];$('type').hidden=id!=='add';$('type').value=0;if(id==='room')dims(state.W,state.H);else if(id==='edit')dims(cur().w,cur().h);else $('type').onchange();$('modal').showModal()}
+
+for(let id of ['room','add','edit'])$(id).onclick=()=>{mode=id;$('heading').textContent={room:'Cadre des deux plans (cm)',edit:'Dimensions du meuble',add:'Ajouter un meuble'}[id];$('picker').hidden=id!=='add';if(id==='room')dims(state.W,state.H);else if(id==='edit')dims(cur().w,cur().h);else showFamily(family);$('modal').showModal();$('modal').scrollTop=0}
 $('cancel').onclick=()=>$('modal').close()
 $('form').onsubmit=e=>{e.preventDefault();let w=+$('w').value,h=+$('h').value
 
