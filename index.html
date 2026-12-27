@@ -123,7 +123,7 @@ main{background:none;border:0;padding:0}
 #sizePanel #lockLabel{order:1}#sizePanel button{order:2}
 #modal{width:min(420px,95vw);padding:16px}
 #families,#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px}
-#families{grid-template-columns:1fr 1fr 1.35fr}
+#families{grid-template-columns:repeat(2,1fr)}#choices.stairs{grid-template-columns:repeat(2,1fr)}#choices.stairs svg{height:65px;width:86px}#map [data-slide]{cursor:move}
 #families button{padding:7px 2px;font-size:13px}
 #choices button{font-size:12px;padding:6px 2px;overflow-wrap:anywhere;line-height:1.15;display:flex;align-items:center;flex-direction:column;gap:4px;justify-content:center}
 #choices svg{min-height:0;height:39px;width:62px;background:none;margin:0;touch-action:pan-y;pointer-events:none}
@@ -138,7 +138,7 @@ main{background:none;border:0;padding:0}
 <dialog id="pickHome"><h3>Choisir une habitation</h3><div id="homeCards" class="menu"></div><p><button id="manageHomes">Gérer les habitations</button></p><button onclick="this.parentElement.close()">Fermer</button></dialog>
 <dialog id="planMenu"><h3>Options du plan</h3><div class="menu"><button id="saveRoom">Enregistrer, renommer ou déplacer</button><button id="renameEntry">Dupliquer la pièce</button><button id="copy"></button><button id="clearPlan">Vider ce plan</button><button class="close" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
 <dialog id="wallChoices"><h3>Murs</h3><div class="menu"><button id="outline">Tracer ou modifier le contour</button><button id="addPart">Ajouter une cloison intérieure</button><button class="close" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
-<dialog id="prefs"><h3>Réglages</h3><button id="pasteShare">Importer un lien Forge</button><label>Parquet<select id="floorChoice"><option value="dark">Noyer</option><option value="light">Chêne clair</option></select></label><label>Grille de points<input type="checkbox" id="dots"></label><label>Dimensions du plan<input type="checkbox" id="dimensions"></label><p><small>Forge 1.4.1 · Enregistrement local sur cet appareil</small></p><button class="on" onclick="this.parentElement.close()">Terminer</button></dialog>
+<dialog id="prefs"><h3>Réglages</h3><button id="pasteShare">Importer un lien Forge</button><label>Parquet<select id="floorChoice"><option value="dark">Noyer</option><option value="light">Chêne clair</option></select></label><label>Grille de points<input type="checkbox" id="dots"></label><label>Dimensions du plan<input type="checkbox" id="dimensions"></label><p><small>Forge 1.4.2 · Enregistrement local sur cet appareil</small></p><button class="on" onclick="this.parentElement.close()">Terminer</button></dialog>
 <dialog id="rooms"><h3>Mes pièces</h3><select id="homeList" aria-label="Habitation"></select>
 <div id="homeActions"><button id="shareGroup">Partager cette habitation</button><button id="pasteRooms">Importer un lien</button><button id="addHome">＋ Habitation</button><button id="renameHome">Renommer</button><button id="dropHome">Supprimer</button></div>
 <span id="totals"></span><small>Pour déplacer une pièce, ouvre-la, touche « … » puis « Enregistrer, renommer ou déplacer ».</small><div id="entries"></div><button id="newRoom" class="on">＋ Nouvelle pièce</button> <button id="closeRooms">Fermer</button></dialog>
@@ -170,7 +170,7 @@ main{background:none;border:0;padding:0}
 <label>Départ (cm)<input type="number" required min="0" id="paneO"></label>
 <input id="paneSlide" type="range" min="0" step="1" aria-label="Position sur le mur"><small id="paneFeedback" role="status"></small><button class="on">Appliquer</button><button type="button" id="discard">Retirer</button>
 <small>Départ mesuré depuis le point orange.</small></form><small>Commun aux plans A et B</small><button id="done" class="on">Terminer</button></section>
-<nav id="dock"><button id="library"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Pièces</button><button id="planTab"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Plan</button><button id="settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h3m5 0h8M4 17h8m5 0h3M12 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0M17 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/></svg>Réglages</button></nav><footer id="foot"><small id="save"></small><small>v1.4.1</small></footer>
+<nav id="dock"><button id="library"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Pièces</button><button id="planTab"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Plan</button><button id="settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h3m5 0h8M4 17h8m5 0h3M12 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0M17 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/></svg>Réglages</button></nav><footer id="foot"><small id="save"></small><small>v1.4.2</small></footer>
 <dialog id="modal"><form id="form"><h3 id="heading"></h3><input type="hidden" id="type"><div id="picker"><div id="families"></div><div id="choices"></div></div><div class="pair"><label>Largeur (cm)<input id="w" step="any" type="number" min="1" max="3000" required></label><label>Profondeur (cm)<input id="h" step="any" type="number" min="1" max="3000" required></label></div><button class="on">Valider</button> <button type="button" id="cancel">Annuler</button></form></dialog>
 <dialog id="outgoing"><h3>Partager par lien</h3>
 <div id="scopeChoices" class="menu"><button id="sendRoom"></button><button id="sendHome"></button></div>
@@ -193,7 +193,8 @@ main{background:none;border:0;padding:0}
 <script>
 const $=id=>document.getElementById(id),map=$('map'),catalog=[['Canapé',220,90],['Table basse',110,55],['Meuble TV',165,40],['Fauteuil',80,80],['Plante',48,48],['Table',140,80],['Chaise',45,45],['Lit',160,200],['Bureau',120,60],['Armoire',180,60],['Commode',95,45],['Autre',70,50],
 ['Plaque de cuisson',60,52],['Évier',80,60],['Réfrigérateur',60,65],['Four',60,60],['Lave-vaisselle',60,60],['Meuble bas',60,60],['Îlot central',160,90],['Évier double',120,60],['Colonne',60,60],
-['Baignoire',170,75],['Douche',90,90],['Lavabo',60,45],['Double vasque',120,50],['WC',38,68],['Lave-linge',60,60],['Sèche-linge',60,60],['Colonne de rangement',40,35],['Sèche-serviettes',50,10]]
+['Baignoire',170,75],['Douche',90,90],['Lavabo',60,45],['Double vasque',120,50],['WC',38,68],['Lave-linge',60,60],['Sèche-linge',60,60],['Colonne de rangement',40,35],['Sèche-serviettes',50,10],
+['Escalier droit',90,320],['Quart tournant',210,240],['Demi-tournant',190,260],['Colimaçon',160,160]]
 function item(t,x,y,r=0){return {t,x,y,r,w:catalog[t][1],h:catalog[t][2]}}
 let state={W:500,H:400,k:0,plans:[ [item(0,40,22),item(1,95,170),item(2,65,350),item(3,350,125,1),item(4,440,14),item(8,425,260,1)], [item(0,18,80,3),item(1,170,135,1),item(2,455,110,1),item(3,260,295,2),item(4,15,12),item(8,325,8)]]}
 try{state=JSON.parse(localStorage.forge1||localStorage.forma1)||state}catch{}
@@ -299,9 +300,16 @@ function refit(legacy=false){
  }
  return true
 }
-function partitionClear(o,old){
+function partitionBlocker(o,old){
  const edge=barrier(...ends(o),Math.max(state.W,state.H)*.115/11)
- return state.plans.flat().every(m=>m.parked||!impact(bodyOf(m),edge,old?o.x-old.x:0,old?o.y-old.y:0))
+ for(const k of [state.k,1-state.k]){
+  const m=state.plans[k].find(m=>!m.parked&&impact(bodyOf(m),edge,old?o.x-old.x:0,old?o.y-old.y:0))
+  if(m)return 'Plan '+(k?'B':'A')+' · « '+catalog[m.t][0]+' » bloque la cloison.'
+ }
+ return ''
+}
+function partitionClear(o,old){
+ return !partitionBlocker(o,old)
 }
 function parkedPanel(){
  const box=$('parked')
@@ -338,6 +346,17 @@ else if(t>=12){
  const bowl=(x,w,c)=>rect(x,16,w,74,c,13)+oval(x+w/2,57,3,4,dark)+tap(x+w/2)
  const panel=rect(9,8,82,17,metal)+rect(15,13,28,7,dark,2)+oval(79,16,5,5,white)
  const pull=rect(26,86,48,5,dark,2)
+ if(t>=30){
+  const tread='#e4b782',trim='#865637',ink='#293a46'
+  const flight=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>rect(x,y+i*h/n,w,h/n,i%2?tread:'#f1cca0',0)).join('')+line(`M${x} ${y}v${h}M${x+w} ${y}v${h}`,trim,2)
+  const arrow=d=>line(d,'#fff6dc',5)+line(d,ink,2.4)
+  if(t===30)return flight(3,1,94,98,13)+arrow('M50 92V9M35 17L50 9L65 17')
+  if(t===31)return rect(1,1,42,37,tread,0)+flight(1,38,42,61,6)+'<g transform="translate(43 38) rotate(-90)">'+flight(0,0,37,56,5)+'</g>'+arrow('M22 91V20H90M82 13L90 20L82 27')
+  if(t===32)return rect(1,1,98,32,tread,0)+flight(1,33,46,66,7)+flight(53,33,46,66,7)+arrow('M24 91V17H76V91M68 83L76 91L84 83')
+  out=oval(50,50,48,48,tread)
+  for(let i=0;i<14;i++)out+=`<path transform="rotate(${i*360/14} 50 50)" d="M50 50V2A48 48 0 0 1 70.83 6.75Z" fill="${i%2?tread:'#f1cca0'}"/>`
+  return out+oval(50,50,6,6,ink)+arrow('M29 71A30 30 0 1 1 80 50M73 43L80 50L86 42')
+ }
  switch(t){
  case 12:
   out=base('#20252a')
@@ -611,19 +630,18 @@ function proposal(){
  const [[x,y],[u,v]]=placement
  return {x,y,l:Math.hypot(u-x,v-y),a:(Math.atan2(v-y,u-x)*180/Math.PI+360)%360}
 }
-function partError(o){
+function partError(o,omit=partIndex){
  if(!o||!(o.l>=1&&o.l<=5000))return 'Choisis deux points distants d’au moins 1 cm.'
  if(!fits(o))return 'La cloison dépasse le contour de la pièce.'
  const [a,b]=ends(o)
- if(walls().some((edge,i)=>i!==state.wall.length+partIndex||partIndex<0?
+ if(walls().some((edge,i)=>i!==state.wall.length+omit||omit<0?
   edge.segments.some(({u,dx,dy})=>{
    const v=[u[0]+dx,u[1]+dy]
    if(Math.abs(cross(a,b,u))>1e-6||Math.abs(cross(a,b,v))>1e-6)return false
    const k=Math.abs(a[0]-b[0])>Math.abs(a[1]-b[1])?0:1
    return Math.min(Math.max(a[k],b[k]),Math.max(u[k],v[k]))-Math.max(Math.min(a[k],b[k]),Math.min(u[k],v[k]))>1e-6
   }):false))return 'La cloison se superpose à un mur existant.'
- if(!partitionClear(o))return 'Un meuble du plan A ou B bloque la cloison.'
- return ''
+ return partitionBlocker(o)
 }
 function plotPart(e,grip){
  const pt=point(e),snap=nearest(pt,partIndex)
@@ -635,7 +653,7 @@ function plotPart(e,grip){
 }
 function partMessage(o){
  const error=partError(o)
- $('note').textContent=!placement.length?'Cloison · touche le départ sur le plan ou trace avec le doigt.':!o?'Touche le point d’arrivée de la cloison.':error||'Déplace les extrémités ou ajuste les mesures, puis valide.'
+ $('note').textContent=!placement.length?'Cloison · touche le départ sur le plan ou trace avec le doigt.':!o?'Touche le point d’arrivée de la cloison.':error||'Glisse le trait pour déplacer la cloison ou un point pour ajuster son extrémité.'
  $('note').style.color=error&&o?'#ffa49a':'#dae4ed'
 }
 function partPreview(p){
@@ -647,7 +665,7 @@ function partPreview(p){
  let svg=''
  if(o){
   const [x,y]=mid(...placement)
-  svg=`<polyline points="${placement.join(' ')}" fill="none" stroke="${color}" stroke-width="${p*.25}"/><text x="${x}" y="${y-p*.34}" text-anchor="middle" font-size="${p*.44}" fill="white" paint-order="stroke" stroke="#26262b" stroke-width="${p*.14}">${displayCm(o.l)} cm</text>`
+  svg=`<g data-slide="1"><polyline points="${placement.join(' ')}" fill="none" stroke="transparent" stroke-width="32" vector-effect="non-scaling-stroke"/><polyline points="${placement.join(' ')}" fill="none" stroke="${color}" stroke-width="${p*.25}"/><text x="${x}" y="${y-p*.34}" text-anchor="middle" font-size="${p*.44}" fill="white" paint-order="stroke" stroke="#26262b" stroke-width="${p*.14}">${displayCm(o.l)} cm</text></g>`
  }
  return svg+placement.map(([x,y],i)=>`<g data-grip="${i}" transform="translate(${x} ${y})"><circle r="${p*.27}" fill="${color}" stroke="white" stroke-width="${p*.07}"/><circle r="${p*.58}" fill="transparent"/></g>`).join('')
 }
@@ -672,11 +690,40 @@ $('deletePart').onclick=()=>{let id=state.wall.length+partIndex
  if(state.windows.some(x=>x.wall===id)&&!confirm('Retirer ce mur et ses fenêtres ?'))return
  record();state.windows=state.windows.filter(x=>x.wall!==id);for(let x of state.windows)if(x.wall>id)x.wall--
  state.parts.splice(partIndex,1);placement=null;finish()}
+function slidePartition(e){
+ const pt=point(e),o=drag.original
+ const dx=pt.x-drag.from.x,dy=pt.y-drag.from.y
+ if(!drag.moved&&Math.hypot(dx,dy)<3/pixels())return
+ const [a,b]=ends(o)
+ const tx=bound(Math.round(dx),-Math.min(a[0],b[0]),state.W-Math.max(a[0],b[0]))
+ const ty=bound(Math.round(dy),-Math.min(a[1],b[1]),state.H-Math.max(a[1],b[1]))
+ const candidate={...o,x:o.x+tx,y:o.y+ty}
+ drag.moved=true
+ if(drag.slide){placement=ends(candidate);syncPart();return}
+ drag.preview=candidate
+ drag.error=partError(candidate,drag.part)
+ draw()
+}
+function dropPartition(old,cancel){
+ if(old.slide){
+  if(cancel){placement=old.before;syncPart()}
+  return
+ }
+ if(cancel)return draw()
+ if(!old.moved)return old.windowTap!=null?glassMode(old.windowTap):editPart(old.part)
+ if(old.error){draw();$('note').textContent=old.error;$('note').style.color='#ffa49a';return}
+ if(old.preview.x!==old.original.x||old.preview.y!==old.original.y){
+  record();state.parts[old.part]=old.preview
+ }
+ finish()
+}
 function partitions(p){
  return state.parts.map((o,i)=>{
  if(placement&&partIndex===i)return ""
+ const active=drag?.part===i&&drag.preview
+ if(active)o=drag.preview
  let [a,b]=ends(o),[x,y]=mid(a,b)
- return `<g data-part="${i}"><polyline points="${a} ${b}" stroke="#394656" stroke-width="${p*.23}"/><polyline points="${a} ${b}" stroke="transparent" stroke-width="${p*.68}"/><text x="${x}" y="${y-p*.24}" text-anchor="middle" font-size="${p*.43}" stroke="#fff4e2" stroke-width="${p*.11}" paint-order="stroke" fill="#192531">${displayCm(o.l)} cm</text></g>`
+ return `<g data-part="${i}"><polyline points="${a} ${b}" stroke="${active?(drag.error?'#d82d43':'#f66b08'):'#394656'}" stroke-width="${p*.23}"/><polyline points="${a} ${b}" fill="none" stroke="transparent" stroke-width="30" vector-effect="non-scaling-stroke"/><text x="${x}" y="${y-p*.24}" text-anchor="middle" font-size="${p*.43}" stroke="#fff4e2" stroke-width="${p*.11}" paint-order="stroke" fill="#192531">${displayCm(o.l)} cm</text></g>`
  }).join('')
 }
 function wallHighlight(p){
@@ -738,6 +785,7 @@ function renderPanes(p){
   const o=proposal()
   edges[state.wall.length+partIndex]=o?walls([], {...state,parts:[o]})[0]:null
  }
+ if(drag?.preview)edges[state.wall.length+drag.part]=walls([], {...state,parts:[drag.preview]})[0]
  let ids=state.windows.map((_,i)=>i)
  if(glazing&&win>=0)ids=ids.filter(i=>i!==win).concat(win)
  return ids.map(i=>{
@@ -987,7 +1035,7 @@ function startGesture(e){
  fingers.set(e.pointerId,e);map.setPointerCapture(e.pointerId)
  if(fingers.size>1){
  pending=panStart=null;skip=true
- if(drag){const old=drag;drag=null;if(old.edge!=null)endWall(old,true);else finish()}
+ if(drag){const old=drag;drag=null;if(old.edge!=null)endWall(old,true);else if(old.slide||old.part!=null)dropPartition(old,true);else finish()}
  pinch=spread();return true
  }
  if(camera.pan)panStart=e
@@ -1059,6 +1107,7 @@ if(! $('parked').hidden)$('note').textContent='Meubles sans place dans la pièce
 if(o?.parked)$('turn').hidden=true
 if(o)$('slider').value=$('angle').value=o.a
 $('undo').disabled=!hist.length;panePanel();if(placement)partMessage(proposal())
+if(drag?.preview){$('note').textContent=drag.error||'Relâche pour placer la cloison.';$('note').style.color=drag.error?'#ffa49a':'#dae4ed'}
 }
 function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())}
 
@@ -1068,12 +1117,20 @@ function startAction(e){
 if(drag)return
 if(placement){
  const grip=placement.length===2&&e.target.closest('[data-grip]')
+ if(!grip&&placement.length===2&&e.target.closest('[data-slide]')){
+  drag={id:e.pointerId,slide:true,original:proposal(),before:placement,from:point(e)};capture(e);return
+ }
  if(!grip&&!plotPart(e,placement.length?1:0))return
  drag={id:e.pointerId,grip:grip&&placement.length===2?+grip.dataset.grip:1};capture(e);return
 }
 let node=e.target.closest('[data-pane]')
 if(glazing)return placePane(e,node)
-if(node&&!draft)return glassMode(+node.dataset.pane)
+if(node&&!draft){
+ const pane=+node.dataset.pane,i=state.windows[pane].wall-state.wall.length
+ if(i<0)return glassMode(pane)
+ drag={id:e.pointerId,part:i,from:point(e),original:{...state.parts[i]},windowTap:pane}
+ capture(e);return
+}
 let part=e.target.closest('[data-part]')
 if(part){let i=+part.dataset.part;drag={id:e.pointerId,part:i,from:point(e),original:{...state.parts[i]}};capture(e);return}
 if(draft){let g=e.target.closest('[data-node]')
@@ -1088,19 +1145,13 @@ map.onpointermove=e=>{if(trackGesture(e))return;if(drag?.id!==e.pointerId)return
 if(drag.grip!=null)return plotPart(e,drag.grip)
 if(drag.edge!=null)return moveWall(e)
 if(drag.pane)return movePane(e)
-if(drag.part!=null){
- let v=point(e),dx=v.x-drag.from.x,dy=v.y-drag.from.y,o=drag.original
- if(!drag.moved&&Math.hypot(dx,dy)<Math.max(state.W,state.H)/100)return
- let [a,b]=ends(o),x=bound(Math.round(o.x+dx),Math.max(0,a[0]-b[0]),state.W-Math.max(0,b[0]-a[0])),y=bound(Math.round(o.y+dy),Math.max(0,a[1]-b[1]),state.H-Math.max(0,b[1]-a[1]))
- let candidate={...o,x,y};if(!fits(candidate)||!partitionClear(candidate,state.parts[drag.part]))return
- if(!drag.moved){record();drag.moved=true}state.parts[drag.part]=candidate;draw();return
-}
+if(drag.slide||drag.part!=null)return slidePartition(e)
 if(draft){let a=draft[index],b=next(draft,index),pt=xy(e)
 if(control){let m=mid(a,b);a[2]=pt.map((v,i)=>bound(2*v-m[i],-Math.sqrt(a[i]*b[i]),1+Math.sqrt((1-a[i])*(1-b[i]))))}
 else {a[0]=pt[0];a[1]=pt[1]}
 draw();return}
 if(!drag.moved){record();drag.moved=true}let p=point(e),o=cur();moveInside(o,p.x-drag.x,p.y-drag.y);draw()}
-map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>{endGesture(e);if(drag?.id===e.pointerId){let old=drag;drag=null;if(old.edge!=null)return endWall(old,e.type==='pointercancel');if(old.grip!=null)return;if(old.part!=null&&!old.moved&&e.type==='pointerup')return editPart(old.part);finish()}}
+map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>{endGesture(e);if(drag?.id===e.pointerId){let old=drag;drag=null;if(old.edge!=null)return endWall(old,e.type==='pointercancel');if(old.grip!=null)return;if(old.slide||old.part!=null)return dropPartition(old,e.type!=='pointerup');finish()}}
 for(let k of [0,1])$(k?'b':'a').onclick=()=>{state.k=k;sel=-1;finish()}
 $('copy').onclick=()=>{if(confirm('Remplacer le contenu de l’autre plan par cette disposition ?')){record();state.k=1-state.k;state.plans[state.k]=structuredClone(state.plans[1-state.k]);finish()}}
 $('undo').onclick=()=>{state=JSON.parse(hist.pop());sel=-1;finish()}
@@ -1137,8 +1188,9 @@ $('ok').onclick=()=>{if(!free&&wallDirty){$('sizePanel').requestSubmit();if(wall
 let family=0
 function showFamily(n){
  family=n
- const starts=[0,12,21,catalog.length]
- $('families').replaceChildren(...['Meubles','Cuisine','Salle de bain'].map((title,i)=>{
+ $('choices').className=n===3?'stairs':''
+ const starts=[0,12,21,30,catalog.length]
+ $('families').replaceChildren(...['Meubles','Cuisine','Salle de bain','Escaliers'].map((title,i)=>{
   const btn=document.createElement('button')
   btn.type='button';btn.textContent=title;btn.className=i===n?'on':''
   btn.setAttribute('aria-pressed',String(i===n))
