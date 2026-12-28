@@ -1,8 +1,30 @@
-const prefix='forge-'+self.registration.scope+'-',key=prefix+'1.4.2'
-const files=['./','./index.html','./manifest.webmanifest','./canape-192.png','./canape-512.png','./canape-180.png']
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
+/* NEXO service worker — réseau d'abord (timeout 4 s), cache en secours hors-ligne */
+const CACHE='nexo-v2.8.239-actions';
+const ASSETS=['./','./index.html','./style.css','./qrcode.js','./app.js','./backup.js','./share.js','./sport.js','./carte-gps.js','./pays-visites.js','./extras.js','./objectifs.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys()
+    .then(keys=>Promise.all(keys.filter(k=>k.startsWith('nexo-')&&k!==CACHE).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim()));
+});
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||!files.some(f=>new URL(f,self.registration.scope).pathname===new URL(e.request.url).pathname))return
- e.respondWith(caches.open(key).then(async c=>{try{let r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request,{ignoreSearch:true})||Response.error()}}))
-})
+  const req=e.request;
+  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),4000);
+      const res=await fetch(req,{signal:ctrl.signal});
+      clearTimeout(t);
+      if(res.ok)cache.put(req,res.clone()).catch(()=>{});
+      return res;
+    }catch(err){
+      const hit=await cache.match(req,{ignoreSearch:true});
+      if(hit)return hit;
+      if(req.mode==='navigate'){const home=await cache.match('./index.html');if(home)return home}
+      return Response.error();
+    }
+  })());
+});
