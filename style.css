@@ -2016,3 +2016,164 @@ html[data-theme] .ms-dash .ms-mood{
 }
 html[data-theme] .ms-dash .ms-mood[aria-pressed=true]{background:var(--mood);color:#101827}
 html[data-theme] #tool :is(.life-cell,.ms-cell).selected{box-shadow:inset 0 0 0 2px var(--nx-ink)!important;outline:none!important}
+
+/* 2.8.240 — Devises et livre de recettes en mode clair */
+html[data-theme="light"] .fx-screen,
+html[data-theme="light"] .fx-screen :is(.fx-head h2,.fx-topline,.fx-result,.fx-cache-title),
+html[data-theme="light"] .rx-shell .nx-recipe-preview-copy strong {
+  color:var(--nx-ink);
+}
+html[data-theme="light"] .fx-hero,
+html[data-theme="light"] .rx-shell .nx-recipe-list-item {
+  background:var(--nx-panel);
+  color:var(--nx-ink);
+  border:1px solid var(--nx-edge);
+  box-shadow:none;
+}
+html[data-theme="light"] .fx-screen :is(.fx-rate-line,.fx-cache-subtitle,.fx-arrow),
+html[data-theme="light"] .rx-shell .nx-recipe-preview-copy small {
+  color:var(--nx-secondary);
+  opacity:1;
+}
+html[data-theme="light"] .fx-screen :is(.fx-amount-input,.fx-currency-select,option) {
+  color-scheme:light;
+  color:var(--nx-ink)!important;
+  -webkit-text-fill-color:currentColor;
+  background-color:var(--nx-panel);
+}
+html[data-theme="light"] .fx-currency-select {
+  background-image:linear-gradient(45deg,transparent 50%,var(--nx-secondary) 50%),
+    linear-gradient(135deg,var(--nx-secondary) 50%,transparent 50%)!important;
+}
+html[data-theme="light"] .fx-separator {background:var(--nx-edge)}
+html[data-theme="light"] .fx-screen :is(.fx-swap-btn,.fx-refresh-btn) {
+  background:var(--nx-chip);
+  color:var(--nx-link);
+  box-shadow:none;
+}
+html[data-theme="light"] .fx-badge.online {background:#dcf7ea;color:var(--nx-green)}
+html[data-theme="light"] .fx-badge.offline {background:#ffe9ed;color:var(--nx-red)}
+
+/* 2.8.241 */
+#nxWorldList{display:grid;gap:10px;min-width:0}
+.world-row,.fx-extra{display:grid;position:relative;align-items:center;background:var(--nx-panel);color:var(--nx-ink);border:1px solid var(--nx-edge);border-radius:16px;min-width:0}
+.world-row{grid-template-columns:1fr auto;padding:0 12px 12px;gap:0 5px}
+.world-row button,.fx-extra button{background:transparent;color:inherit;border:0;padding:0;font:inherit;cursor:pointer}
+.world-row .world-grip{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.world-grip span{color:var(--nx-secondary);font-size:22px;line-height:1}
+.world-row .world-remove,.fx-extra button{width:38px;height:38px;color:var(--nx-secondary);font-size:21px}
+.world-row .world-remove{position:absolute;right:2px;top:2px}
+.world-row time{font-size:clamp(26px,7.6vw,35px);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.world-row small,.fx-extra small{font-size:12px;line-height:1.45;color:var(--nx-secondary)}
+.world-row.moving{z-index:5;box-shadow:0 8px 26px #142b4933;border-color:var(--nx-link);background:var(--nx-field)}
+.fx-screen,.fx-hero,.fx-main,.fx-result-wrap,.fx-comparison{min-width:0}
+.fx-screen{grid-template-columns:minmax(0,1fr)}
+.fx-result,.fx-rate-line,.fx-extra b{overflow-wrap:anywhere}
+.fx-extra{grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px;padding:9px 5px 13px 15px;margin-bottom:10px}
+.fx-extra strong,#fxAdd{color:var(--nx-link);font-weight:700}
+.fx-extra b{text-align:right;font-size:22px;font-variant-numeric:tabular-nums}
+.fx-extra small{grid-column:1/-1}
+#fxAdd{background:var(--nx-chip);border:0}
+#fxAdd[hidden]{display:none}
+#fxAdd option{background:var(--nx-panel);color:var(--nx-ink)}
+@media(max-width:370px){.world-row time{grid-column:1/-1;margin-top:5px}.fx-head h2{font-size:1.4rem;overflow-wrap:anywhere}.fx-hero{padding:18px 12px}.fx-topline{gap:4px;font-size:17px}}
+
+/* 2.8.242 — déplacement commun aux catégories et aux horloges */
+#nx-categories-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:16px}
+#nx-categories-list .nx-category-row{grid-template-columns:minmax(0,1fr) 38px;gap:6px;padding:4px 9px}
+#nx-categories-list .nx-category-row{padding-left:44px;min-height:58px}
+#nx-categories-list .world-grip{top:50%;transform:translateY(-50%)}
+#nx-categories-list .nx-category-name{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px}
+#nxWorldList .world-name{grid-column:1/-1;display:flex;align-items:center;min-height:44px;padding:5px 30px 5px 32px;overflow-wrap:anywhere}
+#nx-categories-list .nx-module-symbol{font-size:21px;min-width:27px;color:inherit}
+#nx-categories-list .nx-category-name strong{overflow-wrap:anywhere;line-height:1.3}
+#nx-categories-list .nx-pencil{font-size:19px;color:var(--nx-secondary);background:var(--nx-field);border:1px solid var(--nx-edge)}
+
+/* 2.8.246 — liste des voyages */
+html[data-theme="light"] .travel-list-card{
+ background:var(--nx-panel);border-color:var(--nx-edge);color:var(--nx-ink);
+ box-shadow:0 4px 16px #28496708;
+}
+html[data-theme="light"] .travel-list-card h2{color:var(--nx-ink)}
+html[data-theme="light"] .travel-list-card :is(p,.travel-metrics span){color:var(--nx-secondary)}
+html[data-theme="light"] .travel-list-card .travel-metrics>div{background:var(--nx-field)}
+html[data-theme="light"] .travel-list-card .travel-metrics strong,
+html[data-theme="light"] .travel-list-plane{color:var(--nx-link)}
+
+/* Les noms des deux pays restent visibles sur mobile. */
+.fx-screen .fx-hero-top{align-items:center;gap:10px}
+.fx-screen .fx-topline{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;gap:8px}
+.fx-screen .fx-country{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:1px}
+.fx-screen .fx-country span{font-size:12px;color:var(--nx-secondary);font-weight:500}
+.fx-screen .fx-country select.fx-currency-select{
+ width:100%;max-width:none;min-width:0;min-height:36px;font-size:clamp(16px,4.4vw,19px)!important;
+}
+@media(max-width:355px){
+ .fx-screen .fx-hero{padding-inline:12px}
+ .fx-screen .fx-swap-btn{width:38px;height:40px}
+ .fx-screen .fx-hero-top{gap:4px}
+}
+
+/* 2.8.247 — accueil, fiche du voyage et onglets en thème clair */
+html[data-theme="light"] :is(.gen262-trip-card,.travel-detail-hero){
+ background:var(--nx-panel);color:var(--nx-ink);border-color:var(--nx-edge);
+ box-shadow:0 4px 16px #28496708;
+}
+html[data-theme="light"] :is(.gen262-trip-title-row strong,.travel-detail-hero h2){color:var(--nx-ink)}
+html[data-theme="light"] :is(.gen262-trip-dates,.gen262-trip-destination,.gen262-trip-stats small,.travel-detail-hero p,.travel-detail-hero .travel-metrics span){color:var(--nx-secondary)}
+html[data-theme="light"] :is(.gen262-trip-cover,.gen262-trip-stats>span,.travel-detail-hero .travel-metrics>div){background:var(--nx-field)}
+html[data-theme="light"] :is(.gen262-trip-plane,.gen262-trip-stats b,.travel-detail-hero .travel-metrics strong){color:var(--nx-link)}
+html[data-theme="light"] .gen262-trip-badge{background:var(--nx-chip);color:var(--nx-link)}
+
+html[data-theme="light"] :is(.nexo-travel-screen,.nexo-contact-profile,.nexo-doc-preview){
+ --card:var(--nx-panel);--text:var(--nx-ink);--muted:var(--nx-secondary);--bg:var(--nx-field);
+ color:var(--nx-ink);
+}
+html[data-theme="light"] .nexo-travel-screen :is(.nexo-doc-row,.nexo-today-card,.nexo-filter-rail button:not(.active)){
+ background:var(--nx-panel);color:var(--nx-ink);box-shadow:inset 0 0 0 1px var(--nx-edge)
+}
+html[data-theme="light"] .nexo-travel-screen .nexo-filter-rail button.active{background:#1765c9;color:white}
+html[data-theme="light"] .nexo-travel-screen :is(.nexo-today-pills span,.nexo-doc-copy .nexo-category,.nexo-contact-actions a,.nexo-contact-actions button),
+html[data-theme="light"] .nexo-contact-profile-actions :is(a,button){
+ background:var(--nx-chip);color:var(--nx-link)
+}
+html[data-theme="light"] .nexo-travel-screen :is(.nexo-today-info small,.nexo-contact-copy small,.nexo-doc-copy small,.small){color:var(--nx-secondary)}
+html[data-theme="light"] .nexo-travel-screen :is(.nexo-add-label,.nexo-arrow,.nexo-today-time),
+html[data-theme="light"] .nexo-contact-profile :is(.nexo-add-label,.nexo-contact-data-icon,.nexo-contact-copy-btn,.nexo-contact-website-link){color:var(--nx-link)}
+html[data-theme="light"] .nexo-contact-profile-actions svg{color:inherit}
+html[data-theme="light"] .nexo-contact-actions [aria-disabled="true"]{background:var(--nx-field);color:#78889f}
+html[data-theme="light"] .nexo-doc-row .nexo-doc-more{color:var(--nx-red)}
+
+/* 2.8.248 — accueil et recherche universelle */
+html[data-theme="light"] .gen2-shell>.gen2-hero{
+ background:linear-gradient(120deg,#e1edff,#cbdff9);
+ color:var(--nx-ink);border:1px solid #afcaeb;
+ box-shadow:0 4px 16px #28496708;
+}
+html[data-theme="light"] .gen2-hero h2{color:var(--nx-ink)}
+html[data-theme="light"] .gen2-hero :is(.gen2-eyebrow,h2 span){color:var(--nx-link)}
+html[data-theme="light"] .gen2-hero p{color:var(--nx-secondary)}
+html[data-theme="light"] :is(.nexo-universal-trigger,.nx-search-input-row .btn){
+ background:var(--nx-chip);border-color:var(--nx-control);color:var(--nx-link);box-shadow:none;
+}
+html[data-theme="light"] .nx-search-page{
+ --card:var(--nx-panel);--border:var(--nx-edge);--text:var(--nx-ink);color:var(--nx-ink);
+}
+html[data-theme="light"] .nx-search-input-row:focus-within{
+ border-color:var(--nx-link);box-shadow:0 0 0 3px #175cb415;
+}
+html[data-theme="light"] .nx-search-input-row>span{color:var(--nx-link)!important}
+html[data-theme="light"] #nx-search-query{
+ color-scheme:light;caret-color:var(--nx-link);color:var(--nx-ink);-webkit-text-fill-color:currentColor;
+}
+html[data-theme="light"] #nx-search-query::placeholder,
+html[data-theme="light"] .nx-search-page :is(.nx-search-hit small,.nx-search-empty){
+ color:var(--nx-secondary);-webkit-text-fill-color:currentColor;opacity:1;
+}
+html[data-theme="light"] .nx-search-hit>span:last-child{color:var(--nx-link)}
+html[data-theme="light"] .nx-search-hit:active{background:var(--nx-field)}
+
+/* 2.8.250 — signature NEXO 06 */
+html .nexo-wordmark{color:#14213b;min-height:43px}
+html[data-theme="dark"] .nexo-wordmark{color:#fff}
+.nexo-wordmark>svg{display:block;width:108px;height:auto;max-width:100%;flex:none}
